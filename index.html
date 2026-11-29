@@ -58,17 +58,6 @@ window.addEventListener("beforeinstallprompt", event => {
  <button type="button" id="kennix-video-sound" class="kennix-video-sound" aria-label="Turn sound on">♫ SOUND OFF</button>
 </div>
 <div id="kennix-page-loader" class="kennix-loader" role="status" aria-live="polite">
- <svg class="kennix-christmas-lights" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-  <defs><path id="kennix-perimeter-path" d="M2 2 H98 V98 H2 Z"/></defs>
-  <use href="#kennix-perimeter-path" class="kennix-light-wire"/>
-  <use href="#kennix-perimeter-path" class="kennix-light-trail"/>
-  <g class="kennix-flying-bulbs">
-   <circle r="1.15" class="bulb-gold"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#kennix-perimeter-path"/></animateMotion></circle>
-   <circle r="1.05" class="bulb-white"><animateMotion dur="7s" begin="-1.75s" repeatCount="indefinite"><mpath href="#kennix-perimeter-path"/></animateMotion></circle>
-   <circle r="1.05" class="bulb-red"><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite"><mpath href="#kennix-perimeter-path"/></animateMotion></circle>
-   <circle r="1.05" class="bulb-green"><animateMotion dur="7s" begin="-5.25s" repeatCount="indefinite"><mpath href="#kennix-perimeter-path"/></animateMotion></circle>
-  </g>
- </svg>
  <section class="kennix-welcome" aria-label="Welcome to KENNIX">
   <div class="kennix-welcome-name"><span class="kennix-first-k">K<span class="kennix-santa-hat" aria-hidden="true"><i></i></span></span>ENNIX</div>
   <p>Your World. Your Style. Your Choice.</p><div class="kennix-christmas-message"><strong>CHRISTMAS IS COMING TO KENNIX 🎄</strong><span>Festive styles. Special moments. The season starts here.</span></div>
@@ -163,26 +152,15 @@ window.addEventListener("beforeinstallprompt", event => {
 @media(max-width:480px){.terms-heading{padding:17px 17px 10px}.terms-content{padding:8px 17px}.terms-actions{padding:12px 17px;flex-direction:column-reverse}.terms-actions button{width:100%}}
 
 /* KENNIX three-second shopping-bag page loader */
-/* Animated flying Christmas lights circling the loader */
-.kennix-loader{overflow:hidden}
-.kennix-christmas-lights{position:absolute;inset:0;width:100%;height:100%;padding:clamp(9px,2.4vw,18px);overflow:visible;pointer-events:none}
-.kennix-light-wire{fill:none;stroke:#d8c58e;stroke-width:.34;stroke-linecap:round;opacity:.45;filter:drop-shadow(0 0 2px #ffe8a0)}
-.kennix-light-trail{fill:none;stroke:#ffe9a8;stroke-width:1.05;stroke-linecap:round;stroke-dasharray:15 370;stroke-dashoffset:0;filter:drop-shadow(0 0 4px #ffe8a0);animation:kennixFlyingLight 7s linear .2s infinite}
-.kennix-flying-bulbs{filter:drop-shadow(0 0 3px #ffe6a0)}
-.kennix-flying-bulbs circle{stroke:#fff4cf;stroke-width:.22}
-.kennix-flying-bulbs .bulb-gold{fill:#ffd66e}
-.kennix-flying-bulbs .bulb-white{fill:#fff8df}
-.kennix-flying-bulbs .bulb-red{fill:#d83b32}
-.kennix-flying-bulbs .bulb-green{fill:#50b879}
 .kennix-first-k{position:relative;display:inline-block}
 .kennix-santa-hat{position:absolute;z-index:2;width:38px;height:29px;left:3px;top:-25px;opacity:0;transform:translate(8px,-48px) rotate(-28deg);transform-origin:72% 100%;animation:kennixHatLand 1.15s cubic-bezier(.18,.82,.24,1.18) 5.6s forwards}
 .kennix-santa-hat:before{content:"";position:absolute;left:7px;top:0;width:26px;height:25px;background:linear-gradient(115deg,#e43b32 0%,#b91820 48%,#710b15 100%);border-radius:92% 9% 15% 10%;transform:skewY(-17deg) rotate(-8deg);box-shadow:inset 3px 2px 5px #ffffff45,inset -5px -4px 6px #3c000066,0 4px 7px #0007}
 .kennix-santa-hat:after{content:"";position:absolute;left:0;bottom:0;width:35px;height:9px;border-radius:9px;background:linear-gradient(180deg,#fff 0%,#eee9df 55%,#c9c2b8 100%);box-shadow:0 2px 5px #0006,inset 0 1px 2px #fff}
 .kennix-santa-hat i{position:absolute;z-index:2;right:-1px;top:-2px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 0%,#eee9df 55%,#bdb6ad 100%);box-shadow:0 2px 5px #0007}
-@keyframes kennixFlyingLight{0%{stroke-dashoffset:0;opacity:0}6%{opacity:1}94%{opacity:1}100%{stroke-dashoffset:-385;opacity:1}}
+6%{opacity:1}94%{opacity:1}100%{stroke-dashoffset:-385;opacity:1}}
 @keyframes kennixHatLand{0%{opacity:0;transform:translate(8px,-48px) rotate(-28deg)}58%{opacity:1;transform:translate(0,5px) rotate(10deg)}72%{transform:translate(0,-4px) rotate(-5deg)}84%{transform:translate(0,2px) rotate(3deg)}94%{transform:translate(0,-1px) rotate(-1deg)}100%{opacity:1;transform:translate(0,0) rotate(0deg)}}
 @media(max-width:480px){.kennix-santa-hat{left:1px;top:-23px;scale:.9}}
-@media(prefers-reduced-motion:reduce){.kennix-light-trail,.kennix-flying-bulbs,.kennix-santa-hat{animation:none!important}.kennix-light-trail{opacity:1}.kennix-santa-hat{opacity:1;transform:none}}
+.kennix-light-trail{opacity:1}.kennix-santa-hat{opacity:1;transform:none}}
 
 .kennix-loader{position:fixed;inset:0;z-index:20000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4.5vh,38px);padding:24px 22px;background:radial-gradient(ellipse at 50% 35%,#174637 0%,#063326 48%,#011710 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease;font-family:Inter,Arial,sans-serif;animation:kennixLoaderFailsafe .5s ease 30s forwards}
 .kennix-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none;animation:none}
