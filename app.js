@@ -334,16 +334,24 @@ function startKennixLoader(onComplete){
  const root=get("kennix-page-loader"),intro=get("kennix-video-intro"),video=get("kennix-christmas-video"),sound=get("kennix-video-sound");
  if(!root){onComplete?.();return}
  let started=false;
+ let fallback;
  const beginLoader=()=>{
   if(started)return;started=true;
-  if(intro){intro.classList.add("is-fading");setTimeout(()=>intro.remove(),800)}
+  root.classList.add("is-revealing");
+  if(intro){intro.classList.add("is-fading");setTimeout(()=>intro.remove(),1500)}
   const fill=get("kennix-progress-fill"),number=get("kennix-progress-number");
   let value=0;const startedAt=Date.now();
   const tick=setInterval(()=>{
    const elapsed=Date.now()-startedAt;
    value=elapsed<10000?Math.min(99,Math.round(elapsed/10000*99)):elapsed<11000?99:100;
    if(fill)fill.style.width=value+"%";if(number)number.textContent=value+"%";
-   if(value===100){clearInterval(tick);setTimeout(()=>{root.classList.add("is-hidden");setTimeout(()=>{root.remove();onComplete?.()},450)},180)}
+   if(value===100){
+    clearInterval(tick);
+    setTimeout(()=>{
+     root.classList.add("is-hidden");
+     setTimeout(()=>{root.remove();onComplete?.()},1450);
+    },350);
+   }
   },45);
  };
  if(!intro||!video){beginLoader();return}
@@ -352,15 +360,10 @@ function startKennixLoader(onComplete){
   sound.textContent=video.muted?"♫ SOUND OFF":"♫ SOUND ON";
   sound.setAttribute("aria-label",video.muted?"Turn sound on":"Turn sound off");
  });
- video.addEventListener("ended",beginLoader,{once:true});
- video.addEventListener("error",beginLoader,{once:true});
- const fallback=setTimeout(beginLoader,9500);
- const originalBegin=beginLoader;
- const guardedBegin=()=>{clearTimeout(fallback);originalBegin()};
- video.removeEventListener("ended",beginLoader);
- video.removeEventListener("error",beginLoader);
+ const guardedBegin=()=>{clearTimeout(fallback);beginLoader()};
  video.addEventListener("ended",guardedBegin,{once:true});
  video.addEventListener("error",guardedBegin,{once:true});
+ fallback=setTimeout(guardedBegin,9500);
  const playPromise=video.play();
  if(playPromise&&typeof playPromise.catch==="function")playPromise.catch(guardedBegin);
 }
