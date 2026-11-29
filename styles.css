@@ -462,3 +462,83 @@ body{font-family:var(--sans)}
 .christmas-image-seal small{font:700 6px var(--sans);letter-spacing:1px;margin-top:3px}
 @media(max-width:850px){.christmas-hero{gap:3%;grid-template-columns:.9fr 1.1fr;padding-left:6%;padding-right:6%}.christmas-hero-visual{height:390px}}
 @media(max-width:560px){.christmas-hero{grid-template-columns:1fr;gap:25px;min-height:0;padding:42px 6% 58px}.christmas-hero h1{font-size:clamp(42px,11vw,55px);letter-spacing:-2px}.christmas-hero-copy>p:not(.eyebrow){font-size:12px;margin:17px 0 20px}.christmas-hero .hero-note{margin-top:25px;font-size:7px}.christmas-hero-visual{height:340px;width:100%;}.christmas-image-caption{left:18px;bottom:20px}.christmas-image-seal{width:56px;height:56px;right:12px;top:12px}.christmas-hero .hero-bottom{left:6%;right:6%;font-size:6px;gap:8px}}
+
+
+/* KENNIX Merry Christmas in Advance — December 2026 starting board */
+.kennix-loader{
+ opacity:0;visibility:visible;transition:opacity 1.45s cubic-bezier(.22,.61,.36,1),visibility 1.45s ease;
+ overflow:hidden;isolation:isolate;
+}
+.kennix-loader.is-revealing{opacity:1;visibility:visible}
+.kennix-loader:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:
+  linear-gradient(180deg,#d5b45a38 0 1px,transparent 2px) 0 13px/100% 100% no-repeat,
+  radial-gradient(circle,#ffe9a9 0 2px,transparent 3px) 12px 13px/54px 100% repeat-x,
+  radial-gradient(circle,#e5bd62 0 2px,transparent 3px) 39px 13px/54px 100% repeat-x,
+  radial-gradient(ellipse at 50% 0%,#d8b85b20,transparent 48%);
+ filter:drop-shadow(0 0 5px #eacb75aa);opacity:.9;
+}
+.kennix-loader:after{
+ content:"";position:absolute;inset:-30% 0;z-index:-1;pointer-events:none;
+ background-image:
+  radial-gradient(2px 2px at 20px 30px,#fff9 98%,transparent),
+  radial-gradient(2px 2px at 90px 120px,#f6e8c8d9 98%,transparent),
+  radial-gradient(1.5px 1.5px at 150px 70px,#fff9 98%,transparent),
+  radial-gradient(2px 2px at 210px 180px,#fff8 98%,transparent),
+  radial-gradient(1.5px 1.5px at 280px 40px,#fff9 98%,transparent);
+ background-size:320px 240px;animation:kennixDecemberSnow 13s linear infinite;opacity:.68;
+}
+@keyframes kennixDecemberSnow{from{transform:translateY(-4%)}to{transform:translateY(34%)}}
+.kennix-welcome,.kennix-loading{position:relative;z-index:1}
+.kennix-welcome,.kennix-loading{animation:none}
+.kennix-loader.is-revealing .kennix-welcome{animation:kennixDecemberWelcome 1.25s cubic-bezier(.2,.7,.2,1) .12s both}
+.kennix-loader.is-revealing .kennix-loading{animation:kennixLoadingIn 1.1s cubic-bezier(.2,.7,.2,1) .42s both}
+@keyframes kennixDecemberWelcome{from{opacity:0;transform:translateY(20px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.kennix-welcome>p.kennix-advance-message{
+ margin:14px 0 0;color:#f4d98e;font-size:clamp(11px,3vw,15px);
+ font-weight:800;letter-spacing:.14em;text-shadow:0 2px 18px #d5ad4b55;
+}
+.kennix-advance-message span{display:inline-block;margin-left:4px;font-size:1.1em}
+.kennix-welcome-name{letter-spacing:.16em}
+.kennix-santa-hat{width:47px;height:34px;left:1px;top:-29px;transform:translate(5px,-52px) rotate(-24deg)}
+.kennix-santa-hat:before{
+ left:8px;top:0;width:32px;height:29px;border-radius:88% 12% 18% 12%;
+ background:linear-gradient(112deg,transparent 0 20%,#ffffff22 21% 24%,transparent 26%),linear-gradient(135deg,#f04a40 0%,#c51c24 48%,#7f1018 100%);
+ box-shadow:inset 3px 2px 5px #ffffff55,inset -6px -5px 8px #39000688,0 5px 8px #0008;
+ transform:skewY(-18deg) rotate(-9deg);
+}
+.kennix-santa-hat:after{left:0;bottom:0;width:43px;height:11px;background:repeating-linear-gradient(90deg,#fff 0 4px,#f0ece4 5px 8px);box-shadow:0 3px 6px #0008,inset 0 2px 3px #fff}
+.kennix-santa-hat i{right:-2px;top:-4px;width:12px;height:12px}
+.kennix-bag{
+ width:68px;height:66px;border-radius:5px 5px 9px 9px;
+ background:linear-gradient(110deg,#1b6949 0%,#06452f 46%,#02291e 100%);
+ box-shadow:0 17px 34px #0007,inset 2px 0 5px #ffffff20,inset -8px -5px 13px #00170f66;
+ animation:kennixGiftBagTurn 3.8s ease-in-out infinite;
+}
+.kennix-bag:before{left:19px;top:-19px;width:26px;height:24px;border:4px solid #d9b85d;border-bottom:0;border-radius:18px 18px 0 0}
+.kennix-bag:after{left:0;right:0;top:0;height:9px;border-radius:5px 5px 0 0;background:linear-gradient(90deg,#d8b55a,#f4df9b 50%,#b78c34);transform:none;animation:none}
+.kennix-bag-ribbon{position:absolute;z-index:2;left:29px;top:8px;width:10px;height:55px;background:linear-gradient(90deg,#a77a27,#f3d98d 45%,#c39a43);box-shadow:0 0 5px #f2d98d55}
+.kennix-bag-ribbon:before,.kennix-bag-ribbon:after{content:"";position:absolute;top:-9px;width:17px;height:13px;border:3px solid #e4c574;border-radius:90% 10% 80% 20%}
+.kennix-bag-ribbon:before{left:-13px;transform:rotate(28deg)}
+.kennix-bag-ribbon:after{right:-13px;transform:scaleX(-1) rotate(28deg)}
+.kennix-bag-shine{left:8px;top:19px;width:5px;height:28px;background:#ffffff35;filter:blur(1px)}
+@keyframes kennixGiftBagTurn{0%,100%{transform:rotateY(-9deg) rotateZ(-2deg) translateY(0)}50%{transform:rotateY(9deg) rotateZ(2deg) translateY(-4px)}}
+.kennix-video-intro{transition:opacity 1.45s cubic-bezier(.22,.61,.36,1),visibility 1.45s ease}
+.kennix-video-intro.is-fading{opacity:0;visibility:hidden;filter:blur(2px)}
+.kennix-loader.is-hidden{opacity:0;visibility:hidden;transition:opacity 1.35s cubic-bezier(.22,.61,.36,1),visibility 1.35s ease}
+.site-header .brand,footer .brand{position:relative}
+.site-header .brand:before,footer .brand:before{
+ content:"";position:absolute;left:0;top:-9px;width:21px;height:15px;
+ background:linear-gradient(145deg,#ef4940,#b91420 68%,#790c15);
+ clip-path:polygon(0 100%,12% 35%,45% 0,78% 14%,100% 80%,82% 100%);
+ filter:drop-shadow(0 1px 1px #0005);
+}
+.site-header .brand:after,footer .brand:after{
+ content:"";position:absolute;left:-2px;top:3px;width:23px;height:5px;border-radius:5px;
+ background:linear-gradient(#fff,#ded8ce);box-shadow:0 1px 2px #0004;
+}
+@media(prefers-reduced-motion:reduce){
+ .kennix-loader:after,.kennix-loader.is-revealing .kennix-welcome,.kennix-loader.is-revealing .kennix-loading,.kennix-bag{animation:none!important}
+ .kennix-loader,.kennix-video-intro,.kennix-loader.is-hidden{transition-duration:.01ms}
+}
