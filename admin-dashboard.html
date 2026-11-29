@@ -120,6 +120,7 @@ img{max-width:100%;height:100px;object-fit:cover;display:block}
 <input id="name" placeholder="Product name" required><select id="category" required>
 <option value="">Choose category</option>
 <option>Clothes</option>
+<option>December Promo</option>
 <option>Shoes</option>
 <option>Bags</option>
 <option>Accessories</option>
@@ -615,12 +616,12 @@ async function editProduct(p) {
   }
 
   const category = prompt(
-    "Category: Clothes, Shoes, Bags, Accessories, Phones, Phone Accessories, Networking & Internet, Power & Energy, or Home Appliances",
+    "Category: Clothes, December Promo, Shoes, Bags, Accessories, Phones, Phone Accessories, Networking & Internet, Power & Energy, or Home Appliances",
     p.Category || "Clothes"
   );
   if (category === null) return;
 
-  const validCategories = ["Clothes", "Shoes", "Bags", "Accessories", "Phones", "Phone Accessories", "Networking & Internet", "Power & Energy", "Home Appliances"];
+  const validCategories = ["Clothes", "December Promo", "Shoes", "Bags", "Accessories", "Phones", "Phone Accessories", "Networking & Internet", "Power & Energy", "Home Appliances"];
 
   if (!validCategories.includes(category.trim())) {
     alert("Enter a valid category.");
@@ -824,7 +825,7 @@ document.getElementById("refreshReviews")?.addEventListener("click",loadReviewQu
 /* PRODUCT OPTIONS & INVENTORY */
 const variantList=document.getElementById("variantList");
 let adminProducts=[];
-const fashionCategories=["Clothes","Shoes","Bags"];
+const fashionCategories=["Clothes","December Promo","Shoes","Bags"];
 async function loadVariantProducts(){
  const {data,error}=await db.from("products").select("id,Name,Price,Category").order("Name");
  if(error){
