@@ -542,3 +542,83 @@ body{font-family:var(--sans)}
  .kennix-loader:after,.kennix-loader.is-revealing .kennix-welcome,.kennix-loader.is-revealing .kennix-loading,.kennix-bag{animation:none!important}
  .kennix-loader,.kennix-video-intro,.kennix-loader.is-hidden{transition-duration:.01ms}
 }
+
+
+/* KENNIX Christmas homepage treatment — refined green, gold and warm festive accents */
+:root{--kx-xmas-green:#073d2b;--kx-xmas-deep:#06291f;--kx-xmas-gold:#d7b65d;--kx-xmas-red:#a9272c}
+.announcement{background:linear-gradient(100deg,#062d21,#0b4933 52%,#062d21)!important;border-bottom:1px solid #c7a34c!important}
+.announcement-item:before,.announcement-item:after{color:#e6ca7a!important}
+.coupon-ribbon{background:linear-gradient(90deg,#d6b65f,#f0dfa8,#d6b65f)!important;color:#183b2c!important}
+.coupon-ribbon-track span{color:#183b2c!important}
+.site-header{position:relative;isolation:isolate;border-bottom:1px solid rgba(196,160,77,.34)}
+.site-header:before{
+ content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:2;pointer-events:none;
+ background:linear-gradient(90deg,#b78b37,#f3dfa0,#b78b37,#f3dfa0,#b78b37);
+ opacity:.9;
+}
+.site-header:after{
+ content:"";position:absolute;left:0;right:0;top:2px;height:12px;z-index:1;pointer-events:none;
+ background:radial-gradient(circle at 18px 4px,#ffe6a0 0 2px,transparent 3px) 0 0/62px 12px repeat-x;
+ filter:drop-shadow(0 0 4px #e4c36b);
+ opacity:.65;
+}
+.site-header .brand{color:var(--kx-xmas-green)}
+.site-header nav a:hover,.site-header nav a:focus-visible{color:#a27a28}
+.christmas-hero{position:relative;isolation:isolate}
+.christmas-hero:before{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:radial-gradient(ellipse at 4% 0%,rgba(13,89,57,.075),transparent 36%),radial-gradient(ellipse at 96% 100%,rgba(211,177,91,.11),transparent 34%);
+}
+.christmas-hero-copy,.christmas-hero-visual,.christmas-hero .hero-bottom{position:relative;z-index:1}
+.christmas-hero .eyebrow{color:#98752e;letter-spacing:.16em}
+.christmas-hero-copy h1 em{color:#0b5139}
+.christmas-hero .primary-btn{background:linear-gradient(110deg,#073d2b,#0d5a3d);border:1px solid #c7a34c;box-shadow:0 9px 24px rgba(6,51,35,.16)}
+.christmas-hero-visual{box-shadow:0 22px 55px rgba(7,44,31,.19);border:1px solid rgba(205,171,91,.6)}
+.christmas-hero-visual:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(135deg,rgba(255,255,255,.12),transparent 25%,transparent 72%,rgba(213,180,99,.12));
+}
+.christmas-image-seal{background:linear-gradient(145deg,#0a5038,#052b20)!important;border:1px solid #d9bd72!important;box-shadow:0 6px 22px #00190f66}
+.promo-wrap{position:relative;isolation:isolate}
+.promo-wrap:before{
+ content:"";position:absolute;left:5%;right:5%;top:0;height:1px;
+ background:linear-gradient(90deg,transparent,#d6b65f,transparent);pointer-events:none;
+}
+.promo-slide{background:radial-gradient(ellipse at 90% 8%,rgba(214,182,95,.17),transparent 35%),linear-gradient(115deg,#062f23,#0b4934 65%,#082b21)!important;border:1px solid rgba(207,174,94,.48)!important;box-shadow:0 15px 38px rgba(4,40,27,.16)}
+.promo-slide small{color:#e4ca84!important}
+.promo-slide h2,.promo-slide p{color:#fff}
+.promo-slide h2 em{color:#e5ca80}
+.promo-slide a{color:#f0d98f!important}
+.promo-art{color:rgba(233,210,151,.19)!important}
+.slider-controls button{border-color:rgba(178,143,62,.55)}
+.category-section,.shop-section,.home-collections,.joggers-sale,.home-reviews,.manifesto,.newsletter,.trust-band{
+ position:relative;
+}
+.category-section:before,.shop-section:before,.home-collections:before,.joggers-sale:before,.home-reviews:before,.manifesto:before,.newsletter:before,.trust-band:before{
+ content:"";position:absolute;top:0;left:7%;right:7%;height:1px;pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(191,157,76,.45),transparent);
+}
+.category-strip a{border-color:rgba(188,157,88,.32)!important}
+.category-strip a:hover{border-color:#c5a04c!important;box-shadow:0 12px 28px rgba(9,65,44,.12)!important}
+.joggers-sale{background:radial-gradient(ellipse at 90% 12%,rgba(255,255,255,.12),transparent 36%),linear-gradient(120deg,#082f23,#0d5138 58%,#092d22)!important;border:1px solid rgba(218,187,112,.58)!important;color:#fff}
+.joggers-sale .eyebrow,.joggers-sale h2,.joggers-sale-copy>p:not(.eyebrow){color:#fff!important}
+.joggers-sale h2 em{color:#e6ca83!important}
+.joggers-sale a{background:#e3c777!important;color:#173a2b!important;border:1px solid #f3dfa0}
+.joggers-countdown{background:rgba(255,255,255,.1)!important;border:1px solid rgba(233,208,143,.38)!important;color:#fff!important}
+.shop-section .section-top .eyebrow,.home-collections .eyebrow{color:#98752e}
+.shop-section .section-top h2 em,.home-collections h2 em{color:#0b5139}
+.quick-links a{border-color:rgba(190,159,91,.38)}
+.home-collections{background:linear-gradient(145deg,#f8f7f0,#eef3ed 55%,#f7f2e5)!important}
+.home-collections:before{background:radial-gradient(ellipse at 95% 5%,rgba(214,182,95,.13),transparent 35%),radial-gradient(ellipse at 5% 95%,rgba(13,83,57,.08),transparent 38%)!important}
+.collection-card{border-color:rgba(191,157,76,.32)!important}
+.home-reviews{background:linear-gradient(130deg,#f2f5ef,#f8f4e9)!important}
+.manifesto{background:linear-gradient(120deg,#082f23,#0b4934 58%,#082b21)!important;color:#fff}
+.manifesto h2,.manifesto p{color:#fff}
+.manifesto em{color:#e6ca83}
+.newsletter{background:linear-gradient(120deg,#f7f5eb,#edf3ec)!important}
+footer{border-top:2px solid rgba(194,160,82,.5)}
+@media(max-width:700px){
+ .site-header:after{opacity:.48}
+ .christmas-hero-visual{box-shadow:0 14px 32px rgba(7,44,31,.16)}
+ .promo-slide{border-radius:8px}
+}
