@@ -132,7 +132,8 @@ window.addEventListener("beforeinstallprompt", event => {
  </div>
 </div>
 <style>
-#kx-referral-retry{margin-top:10px;border:1px solid #d4af37;background:#022c22;color:#fff;padding:11px 16px;font-size:10px;font-weight:800;letter-spacing:.08em;border-radius:4px}#kx-referral-retry[hidden]{display:none}#kennix-referral-menu-link{color:#8b6a12;font-weight:800;padding-top:5px;padding-bottom:5px}@media(prefers-reduced-motion:reduce){.hero-art .ring::before,.hero-art .ring::after{animation:none!important}}\n.terms-gate{position:fixed;inset:0;z-index:10000;background:#001b14eF;display:grid;place-items:center;padding:14px;overflow-y:auto}
+#kx-referral-retry{margin-top:10px;border:1px solid #d4af37;background:#022c22;color:#fff;padding:11px 16px;font-size:10px;font-weight:800;letter-spacing:.08em;border-radius:4px}#kx-referral-retry[hidden]{display:none}#kennix-referral-menu-link{color:#8b6a12;font-weight:800;padding-top:5px;padding-bottom:5px}@media(prefers-reduced-motion:reduce){.hero-art .ring::before,.hero-art .ring::after{animation:none!important}}
+.terms-gate{position:fixed;inset:0;z-index:10000;background:#001b14eF;display:grid;place-items:center;padding:14px;overflow-y:auto}
 .terms-gate[hidden]{display:none}
 .terms-card{width:min(100%,620px);max-height:94vh;background:#f7f7f2;color:#17231d;border:1px solid #d4af37;border-radius:12px;display:flex;flex-direction:column;box-shadow:0 20px 70px #0008}
 .terms-heading{padding:22px 22px 12px;border-bottom:1px solid #e3e8e1}
@@ -157,12 +158,10 @@ window.addEventListener("beforeinstallprompt", event => {
 .kennix-santa-hat:before{content:"";position:absolute;left:7px;top:0;width:26px;height:25px;background:linear-gradient(115deg,#e43b32 0%,#b91820 48%,#710b15 100%);border-radius:92% 9% 15% 10%;transform:skewY(-17deg) rotate(-8deg);box-shadow:inset 3px 2px 5px #ffffff45,inset -5px -4px 6px #3c000066,0 4px 7px #0007}
 .kennix-santa-hat:after{content:"";position:absolute;left:0;bottom:0;width:35px;height:9px;border-radius:9px;background:linear-gradient(180deg,#fff 0%,#eee9df 55%,#c9c2b8 100%);box-shadow:0 2px 5px #0006,inset 0 1px 2px #fff}
 .kennix-santa-hat i{position:absolute;z-index:2;right:-1px;top:-2px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 0%,#eee9df 55%,#bdb6ad 100%);box-shadow:0 2px 5px #0007}
-6%{opacity:1}94%{opacity:1}100%{stroke-dashoffset:-385;opacity:1}}
 @keyframes kennixHatLand{0%{opacity:0;transform:translate(8px,-48px) rotate(-28deg)}58%{opacity:1;transform:translate(0,5px) rotate(10deg)}72%{transform:translate(0,-4px) rotate(-5deg)}84%{transform:translate(0,2px) rotate(3deg)}94%{transform:translate(0,-1px) rotate(-1deg)}100%{opacity:1;transform:translate(0,0) rotate(0deg)}}
 @media(max-width:480px){.kennix-santa-hat{left:1px;top:-23px;scale:.9}}
-.kennix-light-trail{opacity:1}.kennix-santa-hat{opacity:1;transform:none}}
 
-.kennix-loader{position:fixed;inset:0;z-index:20000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4.5vh,38px);padding:24px 22px;background:radial-gradient(ellipse at 50% 35%,#174637 0%,#063326 48%,#011710 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease;font-family:Inter,Arial,sans-serif;animation:kennixLoaderFailsafe .5s ease 30s forwards}
+.kennix-loader{position:fixed!important;inset:0!important;z-index:20000!important;display:flex!important;flex-direction:column;align-items:center!important;justify-content:center!important;gap:clamp(22px,4.5vh,38px);padding:24px 22px;background:radial-gradient(ellipse at 50% 35%,#174637 0%,#063326 48%,#011710 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease;font-family:Inter,Arial,sans-serif;animation:kennixLoaderFailsafe .5s ease 30s forwards}
 .kennix-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none;animation:none}
 @keyframes kennixLoaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 .kennix-welcome{text-align:center;animation:kennixWelcomeIn .65s ease both}
@@ -183,7 +182,8 @@ window.addEventListener("beforeinstallprompt", event => {
 @keyframes kennixBagFlap{0%,100%{transform:rotateX(0)}50%{transform:rotateX(-30deg)}}
 @keyframes kennixWelcomeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes kennixLoadingIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@media(max-height:740px){.kennix-loader{gap:18px;padding-top:14px;padding-bottom:14px}.kennix-loader-scene{height:78px;margin-bottom:4px}}\n@media(prefers-reduced-motion:reduce){.kennix-bag,.kennix-bag:after,.kennix-welcome,.kennix-loading{animation:none}.kennix-progress-track span{transition:none}}
+@media(max-height:740px){.kennix-loader{gap:18px;padding-top:14px;padding-bottom:14px}.kennix-loader-scene{height:78px;margin-bottom:4px}}
+@media(prefers-reduced-motion:reduce){.kennix-bag,.kennix-bag:after,.kennix-welcome,.kennix-loading{animation:none}.kennix-progress-track span{transition:none}}
 
 /* Santa video opens the seasonal KENNIX experience */
 .kennix-video-intro{position:fixed;inset:0;z-index:20001;background:#031b14;display:flex;align-items:center;justify-content:center;opacity:1;visibility:visible;transition:opacity .75s ease,visibility .75s ease}
