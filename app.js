@@ -325,10 +325,23 @@ function setupTerms(){
  const storageKey="kennix_terms_accepted_2026_11_03";
  const show=()=>{gate.hidden=false;document.body.style.overflow="hidden";};
  const hide=()=>{gate.hidden=true;document.body.style.overflow="";};
- if(localStorage.getItem(storageKey)!=="yes")show();
- get("terms-accept")?.addEventListener("click",()=>{localStorage.setItem(storageKey,"yes");hide();});
+ if(localStorage.getItem(storageKey)!=="yes")show();else setupChristmasWelcome();
+ get("terms-accept")?.addEventListener("click",()=>{localStorage.setItem(storageKey,"yes");hide();setupChristmasWelcome();});
  get("terms-decline")?.addEventListener("click",()=>{get("terms-decline-note").hidden=false;});
  get("open-terms")?.addEventListener("click",e=>{e.preventDefault();get("terms-decline-note").hidden=true;show();});
+}
+function setupChristmasWelcome(){
+ const modal=get("kennix-christmas-welcome");
+ if(!modal||sessionStorage.getItem("kennix_christmas_welcome_seen_2026"))return;
+ sessionStorage.setItem("kennix_christmas_welcome_seen_2026","yes");
+ const close=()=>{modal.classList.remove("is-open");document.body.style.overflow="";setTimeout(()=>{modal.hidden=true},380)};
+ modal.hidden=false;
+ requestAnimationFrame(()=>modal.classList.add("is-open"));
+ document.body.style.overflow="hidden";
+ get("kx-christmas-welcome-close")?.addEventListener("click",close,{once:true});
+ get("kx-christmas-welcome-cta")?.addEventListener("click",close,{once:true});
+ modal.addEventListener("click",e=>{if(e.target===modal)close()});
+ document.addEventListener("keydown",function onEscape(e){if(e.key==="Escape"&&!modal.hidden){close();document.removeEventListener("keydown",onEscape)}});
 }
 function startKennixLoader(onComplete){
  const root=get("kennix-page-loader"),intro=get("kennix-video-intro"),video=get("kennix-christmas-video"),sound=get("kennix-video-sound");
