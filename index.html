@@ -58,7 +58,8 @@ window.addEventListener("beforeinstallprompt", event => {
  </section>
  <section class="kennix-loading" aria-label="Loading store">
   <div class="kennix-loader-scene"><div class="kennix-bag"><span class="kennix-bag-shine"></span></div></div>
-  <div class="kennix-loading-label">GETTING THINGS READY</div>
+  <div class="kennix-season-message"><span class="kennix-season-kicker">✦ THE FESTIVE SEASON IS NEAR ✦</span><h2>CHRISTMAS IS COMING <span aria-hidden="true">🎄</span></h2><p>Stay connected with KENNIX as we get ready for the festive season. Something special is on the way.</p></div>
+  <div class="kennix-loading-label">GETTING YOUR EXPERIENCE READY</div>
   <div class="kennix-progress-track"><span id="kennix-progress-fill"></span></div>
   <div class="kennix-progress-meta"><span>LOADING YOUR EXPERIENCE</span><strong id="kennix-progress-number">0%</strong></div>
  </section>
@@ -159,7 +160,7 @@ window.addEventListener("beforeinstallprompt", event => {
 .kennix-bag:before{content:"";position:absolute;left:18px;top:-18px;width:25px;height:23px;border:5px solid #d4af37;border-bottom:0;border-radius:18px 18px 0 0;transform:translateZ(-2px)}
 .kennix-bag:after{content:"";position:absolute;left:0;right:0;top:0;height:14px;border-radius:8px 8px 2px 2px;background:linear-gradient(110deg,#fff,#d8cbed);transform-origin:top center;animation:kennixBagFlap 1.35s ease-in-out infinite}
 .kennix-bag-shine{position:absolute;left:10px;top:20px;width:8px;height:27px;border-radius:8px;background:#fff9;filter:blur(2px)}
-.kennix-loading-label{font-size:10px;font-weight:700;letter-spacing:.2em;color:#e7d8a9;margin-bottom:13px}
+.kennix-season-message{width:100%;text-align:center;margin:0 0 19px;animation:kennixWelcomeIn .7s ease .8s both}.kennix-season-kicker{display:block;margin-bottom:9px;color:#d4af37;font-size:8px;font-weight:700;letter-spacing:.2em}.kennix-season-message h2{margin:0 0 9px;color:#fff;font-size:clamp(17px,4.8vw,21px);font-weight:800;letter-spacing:.055em}.kennix-season-message h2 span{font-size:.85em}.kennix-season-message p{max-width:290px;margin:0 auto;color:#d6e2dc;font-size:11px;line-height:1.65;letter-spacing:.025em}.kennix-loading-label{font-size:10px;font-weight:700;letter-spacing:.2em;color:#e7d8a9;margin-bottom:13px}
 .kennix-progress-track{height:4px;width:100%;border-radius:10px;background:#ffffff25;overflow:hidden}
 .kennix-progress-track span{display:block;width:0;height:100%;border-radius:10px;background:linear-gradient(90deg,#d4af37,#fff0b5);box-shadow:0 0 12px #d4af3780;transition:width .12s linear}
 .kennix-progress-meta{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:#ffffff9c;font-size:9px;letter-spacing:.12em}
