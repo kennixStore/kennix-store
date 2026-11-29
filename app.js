@@ -57,7 +57,27 @@ function renderHomeCollections(){
    start();
   }
  });
+ renderJoggersPromoCollection();
  setupCategoryPhotos();
+}
+function renderJoggersPromoCollection(){
+ const box=get("joggers-promo-grid"),count=get("joggers-promo-count");if(!box)return;
+ const clothing=products.filter(p=>["clothes","clothing","clothings","apparel"].includes(String(p.Category||"").trim().toLowerCase()));
+ box.replaceChildren();if(count)count.textContent=clothing.length+" PROMO ITEM"+(clothing.length===1?"":"S");
+ if(!clothing.length){const empty=document.createElement("p");empty.className="joggers-empty";empty.textContent="Promotional clothing items will appear here shortly.";box.append(empty);return}
+ clothing.forEach((p,index)=>{
+  const card=document.createElement("article");card.className="joggers-product-card";card.tabIndex=0;
+  const art=document.createElement("button");art.type="button";art.className="joggers-product-image";art.setAttribute("aria-label","View "+(p.Name||"promotional item"));
+  if(p.Image_Url){const img=document.createElement("img");img.src=p.Image_Url;img.alt=p.Name||"KENNIX promotional clothing";img.loading=index<4?"eager":"lazy";img.onerror=()=>{img.remove();art.textContent="KENNIX"};art.append(img)}else art.textContent="KENNIX";
+  const number=document.createElement("span");number.className="joggers-product-number";number.textContent=String(index+1).padStart(2,"0");art.append(number);
+  const info=document.createElement("div");info.className="joggers-product-info";
+  const category=document.createElement("small");category.textContent="KENNIX CLOTHING";
+  const name=document.createElement("h4");name.textContent=p.Name||"Product";
+  const price=document.createElement("strong");price.textContent=money(p.Price);
+  const view=document.createElement("button");view.type="button";view.className="joggers-product-view";view.textContent="VIEW ITEM ↗";
+  const open=()=>openProduct(p);art.addEventListener("click",open);view.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter")open()});
+  info.append(category,name,price,view);card.append(art,info);box.append(card);
+ });
 }
 function setupCategoryPhotos(){
  const categories=[["Clothes",["clothing","clothes","apparel"]],["Shoes",["shoes","footwear"]],["Bags",["bags","bag"]],["Accessories",["accessories","accessory"]],["Phones",["phones","phone"]],["Phone Accessories",["phone accessories","phone accessory"]],["Networking & Internet",["networking & internet","networking","internet"]],["Power & Energy",["power & energy","power","energy"]],["Home Appliances",["home appliances","appliances"]]];
@@ -69,6 +89,9 @@ function setupCategoryPhotos(){
   const img=document.createElement("img");img.src=product.Image_Url;img.alt="";img.loading="lazy";img.className="category-photo";
   link.prepend(img);
  });
+ const promo=document.querySelector(".joggers-category-card");
+ const clothing=products.find(p=>["clothes","clothing","clothings","apparel"].includes(String(p.Category||"").toLowerCase())&&p.Image_Url);
+ if(promo&&clothing?.Image_Url){const img=document.createElement("img");img.src=clothing.Image_Url;img.alt="";img.loading="lazy";img.className="joggers-category-photo";promo.prepend(img)}
 }
 async function loadHomepageReviews(){
  const track=get("home-review-track");if(!track)return;
