@@ -622,3 +622,27 @@ footer{border-top:2px solid rgba(194,160,82,.5)}
  .christmas-hero-visual{box-shadow:0 14px 32px rgba(7,44,31,.16)}
  .promo-slide{border-radius:8px}
 }
+
+/* KENNIX December campaign additions: fourth promo slide and post-load welcome */
+.announcement-item.xmas-live{background:linear-gradient(90deg,#b18a36,#e6d08a);color:#163b2b;font-weight:900}
+.announcement-item.xmas-live:before{color:#0a4b34!important}
+.december-promo-slide{background:radial-gradient(circle at 86% 22%,rgba(232,205,132,.22),transparent 29%),linear-gradient(115deg,#092e23,#14543a 62%,#08291f)!important}
+.december-promo-slide .promo-art{font-size:42px;line-height:.9;letter-spacing:1px;color:#f0d98f!important;border-color:#d8bc70}
+.december-promo-slide .promo-art small{display:block;margin-top:8px;font-size:12px;letter-spacing:3px;color:#f0d98f}
+.kx-christmas-welcome[hidden]{display:none!important}
+.kx-christmas-welcome{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:20px;background:rgba(1,19,13,.72);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .42s ease,visibility .42s ease}
+.kx-christmas-welcome.is-open{opacity:1;visibility:visible}
+.kx-christmas-welcome-card{position:relative;width:min(100%,470px);padding:34px 30px 28px;text-align:center;overflow:hidden;border:1px solid #d9bd72;border-radius:16px;background:radial-gradient(ellipse at 50% 0%,#1b6246 0%,#0a3a2a 48%,#06281e 100%);color:#fff;box-shadow:0 25px 90px #0008;transform:translateY(18px) scale(.98);transition:transform .48s cubic-bezier(.2,.7,.2,1)}
+.kx-christmas-welcome.is-open .kx-christmas-welcome-card{transform:translateY(0) scale(1)}
+.kx-christmas-welcome-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 18%,#f5df9a 0 1px,transparent 2px),radial-gradient(circle at 83% 28%,#f5df9a 0 1px,transparent 2px),radial-gradient(circle at 20% 78%,#fff8 0 1px,transparent 2px),radial-gradient(circle at 91% 80%,#fff8 0 1px,transparent 2px)}
+.kx-christmas-welcome-close{position:absolute;right:12px;top:10px;z-index:2;width:34px;height:34px;border:1px solid #d8bd7277;border-radius:50%;background:#ffffff12;color:#fff;font-size:23px;cursor:pointer}
+.kx-christmas-welcome-art{display:flex;align-items:center;justify-content:center;gap:25px;margin:0 auto 14px;color:#e8cd83;font-size:22px}
+.kx-welcome-gift{display:grid;place-items:center;width:70px;height:70px;border:1px solid #d9bd72;border-radius:50%;background:#ffffff0c;font-size:38px;box-shadow:0 8px 26px #0003}
+.kx-christmas-welcome-card>.eyebrow{position:relative;margin:0 0 10px;color:#e5cc83;font-size:9px;font-weight:800;letter-spacing:2px}
+.kx-christmas-welcome-card h2{position:relative;margin:0;color:#fff;font:600 clamp(31px,7vw,43px)/1.04 var(--serif);letter-spacing:-.7px}
+.kx-christmas-welcome-card h2 em{color:#e8cd83;font-style:italic}
+.kx-christmas-welcome-card>p:not(.eyebrow){position:relative;max-width:370px;margin:17px auto 22px;color:#e4ece5;font-size:12px;line-height:1.8}
+.kx-christmas-welcome-cta{position:relative;display:inline-flex;justify-content:center;align-items:center;padding:14px 18px;border:1px solid #f0d997;border-radius:3px;background:linear-gradient(110deg,#e9d28d,#c6a44f);color:#173b2b;font-size:9px;font-weight:900;letter-spacing:.8px;text-decoration:none}
+.kx-christmas-welcome-card>small{position:relative;display:block;margin-top:19px;color:#c9d8ce;font-size:7px;letter-spacing:1.7px}
+@media(max-width:480px){.kx-christmas-welcome-card{padding:30px 21px 24px}.kx-christmas-welcome-card>p:not(.eyebrow){font-size:11px}.kx-christmas-welcome-cta{width:100%;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.kx-christmas-welcome,.kx-christmas-welcome-card{transition:none}}
