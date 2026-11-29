@@ -53,12 +53,14 @@ window.addEventListener("beforeinstallprompt", event => {
 </head><body>
 <div id="kennix-page-loader" class="kennix-loader" role="status" aria-live="polite">
  <svg class="kennix-christmas-lights" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-  <path class="kennix-light-trail" d="M2 2 H98 V98 H2 Z"/>
-  <g class="kennix-bulbs">
-   <circle cx="2" cy="2" r=".8"/><circle cx="18" cy="2" r=".65"/><circle cx="34" cy="2" r=".8"/><circle cx="50" cy="2" r=".65"/><circle cx="66" cy="2" r=".8"/><circle cx="82" cy="2" r=".65"/><circle cx="98" cy="2" r=".8"/>
-   <circle cx="98" cy="18" r=".65"/><circle cx="98" cy="34" r=".8"/><circle cx="98" cy="50" r=".65"/><circle cx="98" cy="66" r=".8"/><circle cx="98" cy="82" r=".65"/><circle cx="98" cy="98" r=".8"/>
-   <circle cx="82" cy="98" r=".65"/><circle cx="66" cy="98" r=".8"/><circle cx="50" cy="98" r=".65"/><circle cx="34" cy="98" r=".8"/><circle cx="18" cy="98" r=".65"/><circle cx="2" cy="98" r=".8"/>
-   <circle cx="2" cy="82" r=".65"/><circle cx="2" cy="66" r=".8"/><circle cx="2" cy="50" r=".65"/><circle cx="2" cy="34" r=".8"/><circle cx="2" cy="18" r=".65"/>
+  <defs><path id="kennix-perimeter-path" d="M2 2 H98 V98 H2 Z"/></defs>
+  <use href="#kennix-perimeter-path" class="kennix-light-wire"/>
+  <use href="#kennix-perimeter-path" class="kennix-light-trail"/>
+  <g class="kennix-flying-bulbs">
+   <circle r="1.15" class="bulb-gold"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#kennix-perimeter-path"/></animateMotion></circle>
+   <circle r="1.05" class="bulb-white"><animateMotion dur="7s" begin="-1.75s" repeatCount="indefinite"><mpath href="#kennix-perimeter-path"/></animateMotion></circle>
+   <circle r="1.05" class="bulb-red"><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite"><mpath href="#kennix-perimeter-path"/></animateMotion></circle>
+   <circle r="1.05" class="bulb-green"><animateMotion dur="7s" begin="-5.25s" repeatCount="indefinite"><mpath href="#kennix-perimeter-path"/></animateMotion></circle>
   </g>
  </svg>
  <section class="kennix-welcome" aria-label="Welcome to KENNIX">
@@ -155,28 +157,26 @@ window.addEventListener("beforeinstallprompt", event => {
 @media(max-width:480px){.terms-heading{padding:17px 17px 10px}.terms-content{padding:8px 17px}.terms-actions{padding:12px 17px;flex-direction:column-reverse}.terms-actions button{width:100%}}
 
 /* KENNIX three-second shopping-bag page loader */
-/* Premium Christmas perimeter animation */
+/* Animated flying Christmas lights circling the loader */
 .kennix-loader{overflow:hidden}
 .kennix-christmas-lights{position:absolute;inset:0;width:100%;height:100%;padding:clamp(9px,2.4vw,18px);overflow:visible;pointer-events:none}
-.kennix-light-trail{fill:none;stroke:#d9b95e;stroke-width:.28;stroke-linecap:round;stroke-dasharray:13 379;stroke-dashoffset:392;opacity:0;filter:drop-shadow(0 0 2px #ffe8a0);animation:kennixLightLap 4.1s cubic-bezier(.55,.05,.35,1) .25s forwards}
-.kennix-bulbs{fill:#ffe8ad;filter:drop-shadow(0 0 3px #ffe3a0);opacity:0;animation:kennixBulbsWake .5s ease .25s forwards}
-.kennix-bulbs circle:nth-child(3n){fill:#d4af37}
-.kennix-bulbs circle:nth-child(5n){fill:#a52e27}
-.kennix-bulbs circle:nth-child(7n){fill:#287c50}
-.kennix-bulbs circle{animation:kennixBulbGlow 1.1s ease-in-out infinite alternate}
-.kennix-bulbs circle:nth-child(2n){animation-delay:.25s}
-.kennix-bulbs circle:nth-child(3n){animation-delay:.5s}
+.kennix-light-wire{fill:none;stroke:#d8c58e;stroke-width:.34;stroke-linecap:round;opacity:.45;filter:drop-shadow(0 0 2px #ffe8a0)}
+.kennix-light-trail{fill:none;stroke:#ffe9a8;stroke-width:1.05;stroke-linecap:round;stroke-dasharray:15 370;stroke-dashoffset:0;filter:drop-shadow(0 0 4px #ffe8a0);animation:kennixFlyingLight 7s linear .2s infinite}
+.kennix-flying-bulbs{filter:drop-shadow(0 0 3px #ffe6a0)}
+.kennix-flying-bulbs circle{stroke:#fff4cf;stroke-width:.22}
+.kennix-flying-bulbs .bulb-gold{fill:#ffd66e}
+.kennix-flying-bulbs .bulb-white{fill:#fff8df}
+.kennix-flying-bulbs .bulb-red{fill:#d83b32}
+.kennix-flying-bulbs .bulb-green{fill:#50b879}
 .kennix-first-k{position:relative;display:inline-block}
-.kennix-santa-hat{position:absolute;z-index:2;width:34px;height:25px;left:-4px;top:-19px;opacity:0;transform:translate(-8px,-34px) rotate(-24deg);transform-origin:70% 100%;animation:kennixHatLand .85s cubic-bezier(.2,.85,.25,1.2) 4.15s forwards}
-.kennix-santa-hat:before{content:"";position:absolute;left:5px;top:0;width:23px;height:23px;background:linear-gradient(115deg,#c92724 0%,#a90f18 48%,#720d16 100%);border-radius:90% 8% 15% 10%;transform:skewY(-17deg) rotate(-8deg);box-shadow:inset 3px 2px 4px #ffffff35,inset -4px -3px 5px #3c000055,0 3px 5px #0005}
-.kennix-santa-hat:after{content:"";position:absolute;left:0;bottom:0;width:31px;height:8px;border-radius:8px;background:linear-gradient(180deg,#fff 0%,#eee9df 55%,#c9c2b8 100%);box-shadow:0 2px 4px #0005,inset 0 1px 2px #fff}
-.kennix-santa-hat i{position:absolute;z-index:2;right:-1px;top:-2px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 0%,#eee9df 55%,#bdb6ad 100%);box-shadow:0 2px 4px #0006}
-@keyframes kennixLightLap{0%{stroke-dashoffset:392;opacity:0}8%{opacity:1}88%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-@keyframes kennixBulbsWake{to{opacity:1}}
-@keyframes kennixBulbGlow{from{opacity:.45}to{opacity:1}}
-@keyframes kennixHatLand{0%{opacity:0;transform:translate(-8px,-34px) rotate(-24deg)}62%{opacity:1;transform:translate(0,4px) rotate(8deg)}78%{transform:translate(0,-3px) rotate(-3deg)}90%{transform:translate(0,1px) rotate(2deg)}100%{opacity:1;transform:translate(0,0) rotate(0deg)}}
-@media(max-width:480px){.kennix-santa-hat{transform-origin:70% 100%;scale:.88}}
-@media(prefers-reduced-motion:reduce){.kennix-light-trail,.kennix-bulbs,.kennix-bulbs circle,.kennix-santa-hat{animation:none!important}.kennix-bulbs{opacity:.9}.kennix-santa-hat{opacity:1;transform:none}}
+.kennix-santa-hat{position:absolute;z-index:2;width:38px;height:29px;left:3px;top:-25px;opacity:0;transform:translate(8px,-48px) rotate(-28deg);transform-origin:72% 100%;animation:kennixHatLand 1.15s cubic-bezier(.18,.82,.24,1.18) 5.6s forwards}
+.kennix-santa-hat:before{content:"";position:absolute;left:7px;top:0;width:26px;height:25px;background:linear-gradient(115deg,#e43b32 0%,#b91820 48%,#710b15 100%);border-radius:92% 9% 15% 10%;transform:skewY(-17deg) rotate(-8deg);box-shadow:inset 3px 2px 5px #ffffff45,inset -5px -4px 6px #3c000066,0 4px 7px #0007}
+.kennix-santa-hat:after{content:"";position:absolute;left:0;bottom:0;width:35px;height:9px;border-radius:9px;background:linear-gradient(180deg,#fff 0%,#eee9df 55%,#c9c2b8 100%);box-shadow:0 2px 5px #0006,inset 0 1px 2px #fff}
+.kennix-santa-hat i{position:absolute;z-index:2;right:-1px;top:-2px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 0%,#eee9df 55%,#bdb6ad 100%);box-shadow:0 2px 5px #0007}
+@keyframes kennixFlyingLight{0%{stroke-dashoffset:0;opacity:0}6%{opacity:1}94%{opacity:1}100%{stroke-dashoffset:-385;opacity:1}}
+@keyframes kennixHatLand{0%{opacity:0;transform:translate(8px,-48px) rotate(-28deg)}58%{opacity:1;transform:translate(0,5px) rotate(10deg)}72%{transform:translate(0,-4px) rotate(-5deg)}84%{transform:translate(0,2px) rotate(3deg)}94%{transform:translate(0,-1px) rotate(-1deg)}100%{opacity:1;transform:translate(0,0) rotate(0deg)}}
+@media(max-width:480px){.kennix-santa-hat{left:1px;top:-23px;scale:.9}}
+@media(prefers-reduced-motion:reduce){.kennix-light-trail,.kennix-flying-bulbs,.kennix-santa-hat{animation:none!important}.kennix-light-trail{opacity:1}.kennix-santa-hat{opacity:1;transform:none}}
 
 .kennix-loader{position:fixed;inset:0;z-index:20000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4.5vh,38px);padding:24px 22px;background:radial-gradient(ellipse at 50% 35%,#174637 0%,#063326 48%,#011710 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease;font-family:Inter,Arial,sans-serif;animation:kennixLoaderFailsafe .5s ease 15s forwards}
 .kennix-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none;animation:none}
