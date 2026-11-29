@@ -10,7 +10,7 @@ function getDb(){
 let products=[],cart=[],activeCategory="All",searchText="",sortMode="featured",promoIndex=0,promoTimer,activeProduct=null,productVariants=[],selectedVariant=null,selectedQuantity=1;
 const get=id=>document.getElementById(id);
 const money=n=>"₦"+Number(n||0).toLocaleString("en-NG");
-const categoryKey=v=>{v=String(v||"").trim().toLowerCase();return ["clothes","clothings","apparel"].includes(v)?"clothing":v};
+const categoryKey=v=>{v=String(v||"").trim().toLowerCase();return ["clothes","clothings","apparel","december promo"].includes(v)?"clothing":v};
 function message(text){const box=get("product-grid");if(!box)return;box.replaceChildren();const p=document.createElement("p");p.className="empty-products";p.textContent=text;box.append(p)}
 async function loadProducts(){try{const {data,error}=await getDb().from("products").select("*").eq("Is_active",true);if(error)throw error;products=data||[];try{const ids=products.map(p=>p.id);if(ids.length){const v=await getDb().from("product_variants").select("id,product_id,color,size,stock_quantity,price,compare_at_price,sku,is_active").in("product_id",ids).eq("is_active",true).gt("stock_quantity",0);if(v.error)throw v.error;productVariants=v.data||[]}}catch(variantError){console.warn("Variant inventory is unavailable; showing standard product listings.",variantError);productVariants=[]}renderProducts();renderHomeCollections();loadHomepageReviews()}catch(e){console.error(e);message("Products could not load. Please refresh and try again.")}}
 function renderProducts(){const box=get("product-grid");if(!box)return;box.replaceChildren();let list=products.filter(p=>(activeCategory==="All"||categoryKey(p.Category)===categoryKey(activeCategory))&&[p.Name,p.Category,p.Description].join(" ").toLowerCase().includes(searchText));if(sortMode==="low")list.sort((a,b)=>Number(a.Price)-Number(b.Price));else if(sortMode==="high")list.sort((a,b)=>Number(b.Price)-Number(a.Price));else if(activeCategory==="All")list.sort((a,b)=>(Date.parse(b.created_at||b.createdAt||"")||0)-(Date.parse(a.created_at||a.createdAt||"")||0));if(!list.length){message(products.length?"No products match your selection.":"No active products yet. Please check back soon.");return}
@@ -31,7 +31,7 @@ function renderHomeCollections(){
   return card;
  };
  const shelves=[
-  ["new-arrivals-grid",[...products].sort((a,b)=>(Date.parse(b.created_at||b.createdAt||"")||0)-(Date.parse(a.created_at||a.createdAt||"")||0)).slice(0,8),"No new arrivals yet."],
+  ["new-arrivals-grid",[...new Map([...products.filter(p=>String(p.Category||"").trim().toLowerCase()==="december promo"),...products].sort((a,b)=>(Date.parse(b.created_at||b.createdAt||"")||0)-(Date.parse(a.created_at||a.createdAt||"")||0)).map(p=>[String(p.id),p])).values()].slice(0,8),"No new arrivals yet."],
   ["featured-picks-grid",[...products].slice(0,8),"No featured products yet."],
   ["special-offers-grid",products.filter(p=>Number(p.compare_at_price)>Number(p.Price)),"No special offers at the moment."]
  ];
@@ -62,7 +62,7 @@ function renderHomeCollections(){
 }
 function renderJoggersPromoCollection(){
  const box=get("joggers-promo-grid"),count=get("joggers-promo-count");if(!box)return;
- const clothing=products.filter(p=>["clothes","clothing","clothings","apparel"].includes(String(p.Category||"").trim().toLowerCase()));
+ const clothing=products.filter(p=>String(p.Category||"").trim().toLowerCase()==="december promo");
  box.replaceChildren();if(count)count.textContent=clothing.length+" PROMO ITEM"+(clothing.length===1?"":"S");
  if(!clothing.length){const empty=document.createElement("p");empty.className="joggers-empty";empty.textContent="Promotional clothing items will appear here shortly.";box.append(empty);return}
  clothing.forEach((p,index)=>{
@@ -71,7 +71,7 @@ function renderJoggersPromoCollection(){
   if(p.Image_Url){const img=document.createElement("img");img.src=p.Image_Url;img.alt=p.Name||"KENNIX promotional clothing";img.loading=index<4?"eager":"lazy";img.onerror=()=>{img.remove();art.textContent="KENNIX"};art.append(img)}else art.textContent="KENNIX";
   const number=document.createElement("span");number.className="joggers-product-number";number.textContent=String(index+1).padStart(2,"0");art.append(number);
   const info=document.createElement("div");info.className="joggers-product-info";
-  const category=document.createElement("small");category.textContent="KENNIX CLOTHING";
+  const category=document.createElement("small");category.textContent="KENNIX DECEMBER PROMO";
   const name=document.createElement("h4");name.textContent=p.Name||"Product";
   const price=document.createElement("strong");price.textContent=money(p.Price);
   const view=document.createElement("button");view.type="button";view.className="joggers-product-view";view.textContent="VIEW ITEM ↗";
