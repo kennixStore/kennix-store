@@ -51,6 +51,12 @@ window.addEventListener("beforeinstallprompt", event => {
 </script>
 
 </head><body>
+<div id="kennix-video-intro" class="kennix-video-intro" aria-label="KENNIX Christmas video intro">
+ <video id="kennix-christmas-video" autoplay muted playsinline preload="auto">
+  <source src="snaptik_7443124734935698711_v3.mp4" type="video/mp4">
+ </video>
+ <button type="button" id="kennix-video-sound" class="kennix-video-sound" aria-label="Turn sound on">♫ SOUND OFF</button>
+</div>
 <div id="kennix-page-loader" class="kennix-loader" role="status" aria-live="polite">
  <svg class="kennix-christmas-lights" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
   <defs><path id="kennix-perimeter-path" d="M2 2 H98 V98 H2 Z"/></defs>
@@ -65,7 +71,7 @@ window.addEventListener("beforeinstallprompt", event => {
  </svg>
  <section class="kennix-welcome" aria-label="Welcome to KENNIX">
   <div class="kennix-welcome-name"><span class="kennix-first-k">K<span class="kennix-santa-hat" aria-hidden="true"><i></i></span></span>ENNIX</div>
-  <p>Your World. Your Style. Your Choice.</p>
+  <p>Your World. Your Style. Your Choice.</p><div class="kennix-christmas-message"><strong>CHRISTMAS IS COMING TO KENNIX 🎄</strong><span>Festive styles. Special moments. The season starts here.</span></div>
  </section>
  <section class="kennix-loading" aria-label="Loading store">
   <div class="kennix-loader-scene"><div class="kennix-bag"><span class="kennix-bag-shine"></span></div></div>
@@ -178,7 +184,7 @@ window.addEventListener("beforeinstallprompt", event => {
 @media(max-width:480px){.kennix-santa-hat{left:1px;top:-23px;scale:.9}}
 @media(prefers-reduced-motion:reduce){.kennix-light-trail,.kennix-flying-bulbs,.kennix-santa-hat{animation:none!important}.kennix-light-trail{opacity:1}.kennix-santa-hat{opacity:1;transform:none}}
 
-.kennix-loader{position:fixed;inset:0;z-index:20000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4.5vh,38px);padding:24px 22px;background:radial-gradient(ellipse at 50% 35%,#174637 0%,#063326 48%,#011710 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease;font-family:Inter,Arial,sans-serif;animation:kennixLoaderFailsafe .5s ease 15s forwards}
+.kennix-loader{position:fixed;inset:0;z-index:20000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4.5vh,38px);padding:24px 22px;background:radial-gradient(ellipse at 50% 35%,#174637 0%,#063326 48%,#011710 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease;font-family:Inter,Arial,sans-serif;animation:kennixLoaderFailsafe .5s ease 30s forwards}
 .kennix-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none;animation:none}
 @keyframes kennixLoaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 .kennix-welcome{text-align:center;animation:kennixWelcomeIn .65s ease both}
@@ -200,6 +206,16 @@ window.addEventListener("beforeinstallprompt", event => {
 @keyframes kennixWelcomeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes kennixLoadingIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(max-height:740px){.kennix-loader{gap:18px;padding-top:14px;padding-bottom:14px}.kennix-loader-scene{height:78px;margin-bottom:4px}}\n@media(prefers-reduced-motion:reduce){.kennix-bag,.kennix-bag:after,.kennix-welcome,.kennix-loading{animation:none}.kennix-progress-track span{transition:none}}
+
+/* Santa video opens the seasonal KENNIX experience */
+.kennix-video-intro{position:fixed;inset:0;z-index:20001;background:#031b14;display:flex;align-items:center;justify-content:center;opacity:1;visibility:visible;transition:opacity .75s ease,visibility .75s ease}
+.kennix-video-intro.is-fading{opacity:0;visibility:hidden;pointer-events:none}
+.kennix-video-intro video{width:100%;height:100%;object-fit:cover}
+.kennix-video-sound{position:absolute;right:18px;bottom:22px;border:1px solid #d9c58d;background:#062b20d9;color:#f4e6bd;border-radius:30px;padding:10px 15px;font:600 11px Inter,Arial,sans-serif;letter-spacing:.08em;cursor:pointer}
+.kennix-christmas-message{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;margin-top:8px;padding:0 10px}
+.kennix-christmas-message strong{font-size:clamp(10px,2.7vw,13px);letter-spacing:.13em;color:#f3d995}
+.kennix-christmas-message span{font-size:clamp(9px,2.3vw,11px);color:#d9e8df;letter-spacing:.04em}
+@media(max-width:480px){.kennix-video-sound{right:14px;bottom:16px}}
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script><script src="app.js?v=20261114-referral-retry-menu"></script>
