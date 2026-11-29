@@ -178,7 +178,7 @@ window.addEventListener("beforeinstallprompt", event => {
 @media(max-width:480px){.kennix-santa-hat{transform-origin:70% 100%;scale:.88}}
 @media(prefers-reduced-motion:reduce){.kennix-light-trail,.kennix-bulbs,.kennix-bulbs circle,.kennix-santa-hat{animation:none!important}.kennix-bulbs{opacity:.9}.kennix-santa-hat{opacity:1;transform:none}}
 
-.kennix-loader{position:fixed;inset:0;z-index:20000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4.5vh,38px);padding:24px 22px;background:radial-gradient(ellipse at 50% 35%,#174637 0%,#063326 48%,#011710 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease;font-family:Inter,Arial,sans-serif;animation:kennixLoaderFailsafe .5s ease 7.5s forwards}
+.kennix-loader{position:fixed;inset:0;z-index:20000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4.5vh,38px);padding:24px 22px;background:radial-gradient(ellipse at 50% 35%,#174637 0%,#063326 48%,#011710 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease;font-family:Inter,Arial,sans-serif;animation:kennixLoaderFailsafe .5s ease 15s forwards}
 .kennix-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none;animation:none}
 @keyframes kennixLoaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 .kennix-welcome{text-align:center;animation:kennixWelcomeIn .65s ease both}
