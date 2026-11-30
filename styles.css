@@ -648,12 +648,17 @@ footer{border-top:2px solid rgba(194,160,82,.5)}
 @media(prefers-reduced-motion:reduce){.kx-christmas-welcome,.kx-christmas-welcome-card{transition:none}}
 
 
-/* KENNIX Joggers Promo — editorial collection experience */
-.category-strip a.joggers-category-card{position:relative;isolation:isolate;overflow:hidden;min-height:112px;padding:15px 17px;background:linear-gradient(125deg,#092b21,#174a37 62%,#a27b35);border:1px solid #b9944d;color:#fff}
-.joggers-category-card .joggers-category-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;z-index:-2;transition:transform .5s ease}
-.joggers-category-card:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,25,19,.96),rgba(4,25,19,.52) 72%,rgba(4,25,19,.2));z-index:-1}
-.joggers-category-card>b{display:grid;place-items:center;width:38px;height:38px;border:1px solid #d9b96d;border-radius:50%;color:#f1d38c;background:#123c2e;font-size:17px}
-.joggers-category-card span{position:relative;z-index:1;display:flex;flex-direction:column;gap:5px;flex:1}.joggers-category-card strong{font-size:11px;letter-spacing:1.1px;color:#fff}.joggers-category-card small{font-size:9px;color:#f3ead7}.joggers-category-card em{font-style:normal;font-size:8px;font-weight:800;letter-spacing:1px;color:#f2d28b}.joggers-category-card:hover .joggers-category-photo{transform:scale(1.07)}
+/* Joggers Promo category — match the other full-photo category cards */
+.category-strip a.joggers-category-card{position:relative;overflow:hidden;isolation:isolate;min-height:142px;padding:0 12px 12px;align-items:flex-end;color:#fff;background:#263c54;border:1px solid var(--line)}
+.category-strip a.joggers-category-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(1,22,15,.95),rgba(1,22,15,.08) 88%);z-index:1;pointer-events:none}
+.category-strip a.joggers-category-card .category-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .45s ease}
+.category-strip a.joggers-category-card:hover .category-photo{transform:scale(1.06)}
+.category-strip a.joggers-category-card>span{position:relative;z-index:2;display:flex;flex-direction:column;gap:5px;flex:1;color:#fff}
+.category-strip a.joggers-category-card strong{font-size:10px;color:#fff;text-shadow:0 2px 8px #00140d}
+.category-strip a.joggers-category-card small{font-size:9px;color:#f7ead0;text-shadow:0 2px 8px #00140d}
+.category-strip a.joggers-category-card em{font-style:normal;font-size:8px;font-weight:800;letter-spacing:1px;color:#f2d28b}
+.category-strip a.joggers-category-card .joggers-category-arrow{position:relative;z-index:2;display:block;background:none;border:0;border-radius:0;width:auto;height:auto;padding:0;color:#fff;font-size:16px}
+@media(max-width:560px){.category-strip a.joggers-category-card{min-height:126px!important;padding:13px!important;display:flex!important;align-items:flex-end!important;background:#103c2d!important;border-radius:9px!important}.category-strip a.joggers-category-card .category-photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;z-index:0!important}.category-strip a.joggers-category-card:after{inset:0!important;z-index:1!important;background:linear-gradient(0deg,rgba(1,22,15,.95),rgba(1,22,15,.08) 88%)!important}.category-strip a.joggers-category-card>span,.category-strip a.joggers-category-card>.joggers-category-arrow{position:relative!important;z-index:2!important}}
 .joggers-collection-showcase{margin:26px 6% 58px;padding:clamp(18px,3.4vw,42px);background:#071b15;color:#f6f0e4;border:1px solid rgba(194,157,83,.55);overflow:hidden;position:relative}
 .joggers-collection-showcase:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 88% 8%,rgba(190,151,73,.16),transparent 36%),linear-gradient(125deg,transparent 55%,rgba(255,255,255,.025));}
 .joggers-editorial-intro{position:relative;display:grid;grid-template-columns:1.05fr .95fr;min-height:340px;border-bottom:1px solid rgba(219,190,127,.28)}
