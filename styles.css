@@ -716,3 +716,57 @@ footer{border-top:2px solid rgba(194,160,82,.5)}
  .joggers-editorial-visual{min-height:225px!important}
  .joggers-editorial-copy h2{font-size:clamp(37px,10vw,52px)!important}
 }
+
+
+/* KENNIX site-wide copy refinement — clearer hierarchy, contrast and editorial character */
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{letter-spacing:-.45px}
+.eyebrow{font-size:9px!important;letter-spacing:2.1px!important;font-weight:900!important;text-transform:uppercase}
+.section-top h2,.newsletter h2,.manifesto h2,.service-heading h2,.collection-heading h2{
+ font-family:var(--serif)!important;font-weight:600!important;letter-spacing:-1.35px!important;line-height:1.06!important
+}
+.section-top h2 em,.newsletter h2 em,.manifesto h2 em{font-style:italic}
+.section-top>a,.manifesto>a,.newsletter button{
+ font-size:9px!important;font-weight:900!important;letter-spacing:1.15px!important;text-transform:uppercase
+}
+.site-header nav a{font-size:11px;font-weight:700;letter-spacing:.25px;transition:color .2s ease}
+.brand{letter-spacing:-1.5px!important}
+.cart-button{font-weight:800;letter-spacing:.25px}
+.category-strip a:not(.joggers-category-card){border-radius:3px}
+.category-strip strong{font-size:11px!important;font-weight:900!important;letter-spacing:.55px!important}
+.category-strip small{font-size:9px!important;line-height:1.55!important;color:#5e6a60!important}
+.quick-links a{font-size:9px!important;font-weight:800!important;letter-spacing:.45px!important;transition:all .2s ease}
+.quick-links a:hover{border-color:#b38e43!important;color:#173d2d!important;background:#fbf8ee!important}
+.shop-controls{border-bottom-color:rgba(142,157,143,.42)}
+.filter{font-weight:800!important;letter-spacing:.35px!important}
+.sort-label{font-weight:700!important;letter-spacing:.45px!important}
+.product-info h3{font-size:12px!important;font-weight:800!important;line-height:1.45!important;color:#1b2a21!important}
+.product-info p{font-size:10px!important;line-height:1.55!important;color:#647067!important}
+.price{font-size:12px!important;font-weight:900!important;color:#183c2c!important}
+.product-tag{font-size:8px!important;font-weight:900!important;letter-spacing:.65px!important}
+.add-btn{box-shadow:0 4px 14px rgba(0,0,0,.12);font-weight:600}
+.muted{color:#5f6c62!important;font-size:11px!important;line-height:1.8!important}
+.manifesto>p:not(.eyebrow){color:#e7eee8!important;font-size:13px!important;line-height:1.9!important}
+.newsletter>div>p:last-child{font-size:12px!important;line-height:1.75!important;color:#5e6a60!important}
+.newsletter input{font-size:12px!important}
+.newsletter button{padding:10px 0 10px 12px}
+footer .brand{font-family:var(--sans);font-size:27px!important;font-weight:900!important}
+footer>p,footer small,footer a{font-size:10px;line-height:1.8}
+.primary-btn,.joggers-editorial-cta,.joggers-sale a,.kx-christmas-welcome-cta{
+ text-transform:uppercase;font-weight:900!important;letter-spacing:1.15px!important;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease
+}
+.primary-btn:hover,.joggers-editorial-cta:hover,.joggers-sale a:hover,.kx-christmas-welcome-cta:hover{
+ transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 10px 24px rgba(0,0,0,.16)
+}
+.announcement-item{font-weight:900!important;letter-spacing:1.2px!important}
+@media(max-width:700px){
+ .section-top h2,.newsletter h2,.manifesto h2{letter-spacing:-.9px!important}
+ .category-strip strong{font-size:10px!important}
+ .product-grid{gap:19px 11px}
+ .product-art{height:auto;aspect-ratio:4/5}
+ .product-info{gap:5px}
+ .product-info h3{font-size:11px!important}
+ .price{font-size:11px!important}
+ .shop-controls{align-items:flex-start;flex-direction:column}
+ .newsletter{align-items:flex-start;flex-direction:column}
+}
