@@ -971,3 +971,28 @@ footer>p,footer small,footer a{font-size:10px;line-height:1.8}
 .joggers-promo-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
 }
 @media(max-width:380px){#promo-slider>.promo-slide.active{min-height:460px!important;padding:23px 18px!important}#promo-slider>.promo-slide.active.december-promo-slide{min-height:530px!important;grid-template-rows:auto 145px!important}.joggers-editorial-copy h2{font-size:37px!important}.category-strip a:not(.joggers-category-card){min-height:116px!important}}
+
+
+/* KENNIX December Promo badge — red starburst, PROMO only */
+.joggers-product-image{isolation:isolate}
+.joggers-promo-badge{
+ position:absolute;z-index:3;top:10px;right:10px;
+ width:76px;height:76px;display:grid;place-items:center;
+ background:linear-gradient(145deg,#ff3434 0%,#d90000 58%,#a90000 100%);
+ color:#fff;clip-path:polygon(50% 0%,59% 12%,72% 5%,76% 19%,91% 17%,88% 32%,100% 42%,90% 53%,98% 67%,83% 74%,84% 90%,68% 87%,58% 100%,48% 88%,34% 97%,29% 82%,13% 84%,16% 68%,0% 59%,11% 47%,2% 33%,18% 27%,16% 12%,33% 15%,42% 2%);
+ filter:drop-shadow(0 3px 5px rgba(0,0,0,.28));
+ pointer-events:none;transform:rotate(5deg)
+}
+.joggers-promo-badge strong{
+ display:block;color:#fff!important;font-size:12px!important;
+ font-weight:950;letter-spacing:-.35px;line-height:1;
+ text-align:center;transform:rotate(-5deg)
+}
+.joggers-product-view{cursor:pointer}
+.joggers-product-view:focus-visible,.joggers-product-image:focus-visible{
+ outline:2px solid #f0d18c;outline-offset:3px
+}
+@media(max-width:700px){
+ .joggers-promo-badge{width:62px;height:62px;top:8px;right:8px}
+ .joggers-promo-badge strong{font-size:10px!important}
+}
