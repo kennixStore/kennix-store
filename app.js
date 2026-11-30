@@ -69,13 +69,16 @@ function renderJoggersPromoCollection(){
   const card=document.createElement("article");card.className="joggers-product-card";card.tabIndex=0;
   const art=document.createElement("button");art.type="button";art.className="joggers-product-image";art.setAttribute("aria-label","View "+(p.Name||"promotional item"));
   if(p.Image_Url){const img=document.createElement("img");img.src=p.Image_Url;img.alt=p.Name||"KENNIX promotional clothing";img.loading=index<4?"eager":"lazy";img.onerror=()=>{img.remove();art.textContent="KENNIX"};art.append(img)}else art.textContent="KENNIX";
-  const number=document.createElement("span");number.className="joggers-product-number";number.textContent=String(index+1).padStart(2,"0");art.append(number);
+  const badge=document.createElement("span");badge.className="joggers-promo-badge";badge.setAttribute("aria-label","Promo");const badgeText=document.createElement("strong");badgeText.textContent="PROMO";badge.append(badgeText);art.append(badge);
   const info=document.createElement("div");info.className="joggers-product-info";
   const category=document.createElement("small");category.textContent="KENNIX DECEMBER PROMO";
   const name=document.createElement("h4");name.textContent=p.Name||"Product";
   const price=document.createElement("strong");price.textContent=money(p.Price);
-  const view=document.createElement("button");view.type="button";view.className="joggers-product-view";view.textContent="VIEW ITEM ↗";
-  const open=()=>openProduct(p);art.addEventListener("click",open);view.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter")open()});
+  const view=document.createElement("button");view.type="button";view.className="joggers-product-view";view.textContent="VIEW ITEM";
+  const open=()=>{try{openProduct(p)}catch(error){console.error("Could not open promotional product details:",error);toast("This item could not be opened. Please try again.")}};
+  art.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();open()});
+  view.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();open()});
+  card.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target===card){e.preventDefault();open()}});
   info.append(category,name,price,view);card.append(art,info);box.append(card);
  });
 }
