@@ -663,3 +663,56 @@ footer{border-top:2px solid rgba(194,160,82,.5)}
 .joggers-products-heading{position:relative;display:flex;align-items:end;justify-content:space-between;gap:15px;padding:29px 0 16px}.joggers-products-heading .eyebrow{color:#d4b36a}.joggers-products-heading h3{font:600 clamp(24px,3vw,34px)/1.1 var(--serif);margin:0;color:#fff}.joggers-products-heading h3 em{color:#d8b66c}.joggers-products-heading>span{font-size:8px;letter-spacing:1.2px;color:#d8b66c}
 .joggers-promo-grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.joggers-product-card{min-width:0;background:#10271f;border:1px solid rgba(211,185,128,.22);transition:transform .22s,border-color .22s}.joggers-product-card:hover{transform:translateY(-4px);border-color:#d5b66e}.joggers-product-image{display:block;position:relative;width:100%;aspect-ratio:4/5;padding:0;border:0;background:#19372a;color:#d9bd7d;overflow:hidden;font:600 22px var(--serif);cursor:pointer}.joggers-product-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.joggers-product-card:hover .joggers-product-image img{transform:scale(1.045)}.joggers-product-number{position:absolute;left:9px;top:9px;padding:5px 7px;background:rgba(7,27,21,.82);color:#f0d18c;font-size:8px;letter-spacing:1px}.joggers-product-info{padding:12px}.joggers-product-info small{font-size:8px;letter-spacing:1px;color:#b8a77e}.joggers-product-info h4{font-size:11px;line-height:1.5;min-height:32px;margin:6px 0;color:#fff}.joggers-product-info>strong{display:block;font-size:12px;color:#f0d18c}.joggers-product-view{margin-top:11px;padding:9px 0;border:0;border-top:1px solid rgba(211,185,128,.25);width:100%;background:none;text-align:left;color:#e5d5ad;font-size:8px;font-weight:800;letter-spacing:1px;cursor:pointer}.joggers-empty{grid-column:1/-1;padding:24px;color:#d4d8d1;font-size:12px}.joggers-all-link{position:relative;display:inline-block;margin-top:20px;color:#f0d18c;font-size:9px;font-weight:800;letter-spacing:1px}
 @media(max-width:700px){.joggers-collection-showcase{margin:18px 5% 40px;padding:16px}.joggers-editorial-intro{grid-template-columns:1fr}.joggers-editorial-copy{padding:17px 4px 25px}.joggers-editorial-visual{min-height:190px}.joggers-visual-label{font-size:32px}.joggers-promo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.joggers-product-info{padding:9px}.joggers-products-heading{align-items:start;flex-direction:column}.joggers-category-card{min-height:118px!important}}
+
+
+/* KENNIX premium typography and joggers campaign photography */
+.promo-slide h2{
+  font-family:var(--serif)!important;
+  font-weight:600!important;
+  letter-spacing:-1.6px!important;
+  line-height:.98!important;
+  text-shadow:0 3px 18px rgba(0,0,0,.18);
+}
+.promo-slide p{font-size:13px!important;line-height:1.8!important;color:#f1f3ec!important;max-width:430px}
+.promo-slide>div>small{display:inline-block;padding:7px 10px;border:1px solid rgba(226,199,125,.5);background:rgba(3,31,22,.28);font-size:9px!important;letter-spacing:2px!important}
+.promo-slide a{padding:13px 18px!important;border:1px solid #f2d993!important;border-radius:3px;font-size:9px!important;letter-spacing:1.1px!important;box-shadow:0 7px 20px rgba(0,0,0,.16)}
+.promo-slide a:hover{background:#f5dfa0!important;color:#123a2a!important}
+.promo-art.promo-photo-art{
+  position:relative;justify-self:stretch;align-self:stretch;min-height:190px;
+  width:100%;max-width:300px;margin-left:auto;padding:0!important;overflow:hidden;
+  border:1px solid rgba(232,205,132,.72)!important;border-radius:5px;
+  background:#152d24!important;transform:none!important;box-shadow:0 18px 38px rgba(0,0,0,.3);
+}
+.promo-photo-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.9}
+.promo-photo-art:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(0deg,rgba(3,22,16,.92),transparent)}
+.promo-photo-art>span{position:absolute;z-index:1;left:16px;bottom:15px;color:#fff;font:600 21px/1 var(--serif);letter-spacing:1.3px}
+.promo-photo-art>span small{display:block;margin-top:7px;color:#f0d28a;font:800 8px/1.2 var(--sans);letter-spacing:2px}
+.joggers-editorial-visual{background:#102a20!important;border:1px solid rgba(216,182,108,.5)}
+.joggers-editorial-visual .joggers-editorial-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;z-index:-2}
+.joggers-editorial-visual:before{z-index:-1!important;background:linear-gradient(90deg,rgba(5,25,18,.12),rgba(5,25,18,.25)),linear-gradient(0deg,rgba(5,25,18,.62),transparent 45%)!important}
+.joggers-editorial-visual:after{border-color:rgba(236,210,151,.32)}
+.joggers-visual-label{font-family:var(--sans)!important;font-weight:900!important;letter-spacing:1px!important;line-height:.96!important;text-shadow:0 3px 18px rgba(0,0,0,.42)}
+.joggers-visual-mark{font-family:var(--sans)!important;font-size:clamp(22px,4vw,42px)!important;font-weight:900!important;letter-spacing:3px;color:#f0d28a!important;text-shadow:0 3px 15px rgba(0,0,0,.45)}
+.joggers-editorial-copy h2{font-size:clamp(38px,5.4vw,68px)!important;line-height:.98!important;letter-spacing:-2px!important}
+.joggers-editorial-copy>p:not(.eyebrow){font-size:13px!important;line-height:1.85!important;color:#e1e7df!important}
+.joggers-editorial-copy .eyebrow,.joggers-products-heading .eyebrow{letter-spacing:2.1px!important;font-weight:900!important}
+.joggers-editorial-cta{padding:14px 20px!important;border:1px solid #f0d28a!important;letter-spacing:1.3px!important;box-shadow:0 7px 18px rgba(0,0,0,.18)}
+.section-top h2,.collection-heading h2,.service-heading h2,.manifesto h2,.newsletter h2{
+  font-family:var(--serif)!important;font-weight:600!important;line-height:1.08!important;
+}
+.section-top .eyebrow,.collection-heading .eyebrow,.service-heading .eyebrow{
+  color:#8a692c!important;letter-spacing:2px!important;font-weight:900!important;
+}
+.section-top>a,.manifesto>a{letter-spacing:1px!important;border-bottom:1px solid rgba(157,119,44,.5);padding-bottom:5px}
+.category-strip strong,.collection-title h3{letter-spacing:.35px}
+.primary-btn,.filter.active,.track-nav-link{letter-spacing:1px!important}
+.product-info h3,.collection-card-info h4{line-height:1.55!important}
+@media(max-width:700px){
+ .promo-photo-art{position:absolute!important;right:14px;bottom:18px;width:42%!important;min-height:190px!important;opacity:.92}
+ .promo-photo-art>span{left:9px;bottom:10px;font-size:14px}
+ .promo-photo-art>span small{font-size:6px;letter-spacing:1px}
+ .promo-slide>div{max-width:78%!important}
+ .promo-slide p{font-size:11px!important;line-height:1.65!important}
+ .joggers-editorial-visual{min-height:225px!important}
+ .joggers-editorial-copy h2{font-size:clamp(37px,10vw,52px)!important}
+}
