@@ -3,9 +3,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KENNIX Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{font-family:Arial;background:#f4f6f2;margin:0;padding:16px;color:#1d2b24}
+body{font-family:'Sora',sans-serif;background:#f4f6f2;margin:0;padding:16px;color:#1d2b24}
 header{background:#5427a8;color:white;padding:20px;border-radius:12px}
 .card{background:white;padding:16px;margin:18px 0;border-radius:12px}
 input,textarea,select,button{box-sizing:border-box;width:100%;padding:12px;margin:7px 0;border-radius:7px;border:1px solid #ccc}
@@ -40,7 +43,7 @@ img{max-width:100%;height:100px;object-fit:cover;display:block}
 @media(max-width:650px){body{padding:10px}.admin-header{padding:17px;border-radius:9px}.admin-header h1{font-size:21px}.admin-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.admin-tab{min-height:82px;padding:11px}.admin-tab strong{font-size:12px}.admin-tab span{font-size:10px}.admin-panel{padding:13px;margin-bottom:12px}}
 .stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0;width:100%;align-items:stretch}.stat-card{box-sizing:border-box;min-width:0;min-height:104px;background:#fff;border:1px solid #e7ebe6;border-radius:13px;padding:16px 18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;box-shadow:0 2px 8px #022c2208}.stat-card span{display:block;order:0;margin:0 0 9px;color:#66736b;font-size:13px;font-weight:600;line-height:1.35;text-align:left}.stat-card strong{display:block;order:1;margin:0;color:#022c22;font-size:27px;font-weight:800;line-height:1.15;letter-spacing:-.4px;text-align:left;overflow-wrap:anywhere}@media(max-width:420px){.stats-grid{gap:10px;margin:15px 0}.stat-card{min-height:92px;padding:13px 12px;border-radius:11px}.stat-card span{font-size:11px;margin-bottom:8px;line-height:1.3}.stat-card strong{font-size:23px}}.guide-step{background:#f8faf7;border:1px solid #e1e8df;border-radius:10px;padding:14px;margin:12px 0}.guide-step h3{margin:0 0 8px;color:#022c22}.guide-step ol,.guide-step ul{padding-left:22px;line-height:1.65}.guide-step p{line-height:1.6}
 /* KENNIX three-second shopping-bag page loader */
-.kennix-loader{position:fixed;inset:0;z-index:20000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(42px,9vh,76px);padding:28px 22px;background:radial-gradient(ellipse at 50% 35%,#174637 0%,#063326 48%,#011710 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease;font-family:Inter,Arial,sans-serif;animation:kennixLoaderFailsafe .5s ease 7.5s forwards}
+.kennix-loader{position:fixed;inset:0;z-index:20000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(42px,9vh,76px);padding:28px 22px;background:radial-gradient(ellipse at 50% 35%,#174637 0%,#063326 48%,#011710 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease;font-family:'Sora',sans-serif;animation:kennixLoaderFailsafe .5s ease 7.5s forwards}
 .kennix-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none;animation:none}
 @keyframes kennixLoaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 .kennix-welcome{text-align:center;animation:kennixWelcomeIn .65s ease both}
