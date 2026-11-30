@@ -841,3 +841,38 @@ footer>p,footer small,footer a{font-size:10px;line-height:1.8}
  .joggers-countdown strong{font-size:clamp(18px,5vw,22px)!important}
  .manifesto>a{font-size:9px!important}
 }
+
+
+/* KENNIX mobile editorial refresh: improve legibility and give each promo slide its own composition */
+.joggers-editorial-copy .eyebrow span{display:inline-flex;align-items:center;gap:5px;color:#f5d98e!important;background:rgba(3,29,21,.55);border-color:#d8b66c!important;padding:7px 10px!important}
+.joggers-sale-copy>p strong{display:inline-block;padding:10px 13px;background:#e7c875!important;color:#173b2b!important;border-radius:3px;text-shadow:none!important}
+.category-strip a:not(.joggers-category-card){position:relative;isolation:isolate;overflow:hidden}
+.category-strip a:not(.joggers-category-card):after{content:"";position:absolute;inset:42% 0 0;background:linear-gradient(0deg,rgba(3,24,17,.9),rgba(3,24,17,0));pointer-events:none;z-index:-0}
+.category-strip a:not(.joggers-category-card) span,.category-strip a:not(.joggers-category-card)>b,.category-strip a:not(.joggers-category-card)>svg{position:relative;z-index:1}
+.category-strip a:not(.joggers-category-card) strong{color:#fff!important;text-shadow:0 1px 5px #000!important}
+.category-strip a:not(.joggers-category-card) small{color:#f5ead4!important;text-shadow:0 1px 5px #000!important}
+.promo-slide{position:relative;isolation:isolate}
+.promo-slide:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 80% 15%,rgba(224,195,128,.14),transparent 42%);z-index:-1}
+.promo-slide .promo-art:not(.promo-photo-art){display:none!important}
+.promo-slide>div{max-width:100%}
+.promo-slide h2{max-width:660px}
+.promo-slide p{max-width:560px}
+.promo-slide:nth-child(1){background:linear-gradient(115deg,rgba(3,37,27,.94),rgba(4,57,40,.76)),url('https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=1400') center/cover!important}
+.promo-slide:nth-child(2){background:linear-gradient(115deg,rgba(3,37,27,.94),rgba(4,57,40,.66)),url('https://images.pexels.com/photos/985635/pexels-photo-985635.jpeg?auto=compress&cs=tinysrgb&w=1400') center/cover!important}
+.promo-slide:nth-child(3){background:linear-gradient(115deg,rgba(3,37,27,.92),rgba(4,57,40,.62)),url('https://images.pexels.com/photos/1124465/pexels-photo-1124465.jpeg?auto=compress&cs=tinysrgb&w=1400') center/cover!important}
+.december-promo-slide{background:linear-gradient(115deg,rgba(3,37,27,.94),rgba(4,57,40,.62)),url('https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?auto=compress&cs=tinysrgb&w=1400') center/cover!important}
+.promo-slide:nth-child(1)>div,.promo-slide:nth-child(3)>div{max-width:65%!important}
+.promo-slide:nth-child(2)>div{max-width:62%!important}
+.december-promo-slide .promo-art.promo-photo-art{max-width:38%!important;min-height:320px!important}
+.december-promo-slide .promo-art.promo-photo-art img{object-position:center 25%}
+@media(max-width:700px){
+ .promo-slide{min-height:430px!important;padding:30px 24px!important;display:flex!important;align-items:flex-end!important}
+ .promo-slide>div,.promo-slide:nth-child(1)>div,.promo-slide:nth-child(2)>div,.promo-slide:nth-child(3)>div{max-width:100%!important;position:relative;z-index:2}
+ .promo-slide h2{font-size:clamp(38px,10vw,56px)!important}
+ .promo-slide p{max-width:100%!important;font-size:13px!important}
+ .promo-slide:nth-child(1),.promo-slide:nth-child(2),.promo-slide:nth-child(3){background-position:center!important}
+ .december-promo-slide{display:grid!important;grid-template-columns:1fr!important;gap:18px!important;align-content:end!important}
+ .december-promo-slide .promo-art.promo-photo-art{position:relative!important;right:auto!important;bottom:auto!important;width:100%!important;max-width:100%!important;height:155px!important;min-height:155px!important;margin:0!important}
+ .december-promo-slide>div:first-child{max-width:100%!important}
+ .joggers-sale-copy>p strong{font-size:12px!important;opacity:1!important}
+}
