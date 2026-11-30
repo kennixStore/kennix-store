@@ -93,10 +93,8 @@ function setupCategoryPhotos(){
   link.prepend(img);
  });
  const promo=document.querySelector(".joggers-category-card");
- const promoProduct=products.find(p=>String(p.Category||"").trim().toLowerCase()==="december promo"&&p.Image_Url);
- const clothing=products.find(p=>["clothes","clothing","clothings","apparel"].includes(String(p.Category||"").toLowerCase())&&p.Image_Url);
- const promoImage=promoProduct?.Image_Url||clothing?.Image_Url;
- if(promo&&promoImage){promo.classList.add("has-category-photo");const img=document.createElement("img");img.src=promoImage;img.alt="";img.loading="lazy";img.className="category-photo";promo.prepend(img)}
+ const promoImage="https://images.pexels.com/photos/15510627/pexels-photo-15510627.jpeg?auto=compress&cs=tinysrgb&w=1200";
+ if(promo){promo.classList.add("has-category-photo");const img=document.createElement("img");img.src=promoImage;img.alt="Model wearing the December Joggers Promo";img.loading="lazy";img.className="category-photo";promo.prepend(img)}
 }
 async function loadHomepageReviews(){
  const track=get("home-review-track");if(!track)return;
