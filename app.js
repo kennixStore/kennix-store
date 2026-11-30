@@ -93,8 +93,10 @@ function setupCategoryPhotos(){
   link.prepend(img);
  });
  const promo=document.querySelector(".joggers-category-card");
+ const promoProduct=products.find(p=>String(p.Category||"").trim().toLowerCase()==="december promo"&&p.Image_Url);
  const clothing=products.find(p=>["clothes","clothing","clothings","apparel"].includes(String(p.Category||"").toLowerCase())&&p.Image_Url);
- if(promo&&clothing?.Image_Url){const img=document.createElement("img");img.src=clothing.Image_Url;img.alt="";img.loading="lazy";img.className="joggers-category-photo";promo.prepend(img)}
+ const promoImage=promoProduct?.Image_Url||clothing?.Image_Url;
+ if(promo&&promoImage){const img=document.createElement("img");img.src=promoImage;img.alt="";img.loading="lazy";img.className="joggers-category-photo";promo.prepend(img)}
 }
 async function loadHomepageReviews(){
  const track=get("home-review-track");if(!track)return;
