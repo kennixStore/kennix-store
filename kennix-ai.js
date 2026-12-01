@@ -5,14 +5,14 @@ const HISTORY_KEY="kennix-ai-chat-v1";
 const launcher=document.createElement("button");
 launcher.id="kennix-ai-launcher";
 launcher.type="button";
-launcher.innerHTML='<span aria-hidden="true">✦</span> KENNIX AI';
+launcher.innerHTML='<span aria-hidden="true">KX</span> KENNIX AI';
 const panel=document.createElement("section");
 panel.id="kennix-ai-panel";
 panel.setAttribute("aria-label","KENNIX AI assistant");
 panel.innerHTML=
 '<div class="ka-bubble-field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'+
 '<header class="ka-head">'+
-  '<div class="ka-brand"><span class="ka-brand-mark">✦</span><span>KENNIX AI</span><small>YOUR WORLD. YOUR ASSISTANT.</small></div>'+
+  '<div class="ka-brand"><span class="ka-brand-mark" aria-label="KENNIX monogram">KX</span><span>KENNIX AI</span><small>YOUR WORLD. YOUR ASSISTANT.</small></div>'+
   '<div class="ka-head-actions"><span class="ka-ready"><i></i> READY</span><button id="ka-clear" type="button" aria-label="Clear saved conversation">Clear</button><button class="ka-close" type="button" aria-label="Close">×</button></div>'+
 '</header>'+
 '<div class="ka-body" id="ka-body"></div>'+
@@ -60,7 +60,7 @@ function showIntro(){
   welcome.className="ka-welcome";
   const mark=document.createElement("div");
   mark.className="ka-welcome-mark";
-  mark.textContent="✦";
+  mark.textContent="KX";
   const title=document.createElement("h2");
   title.textContent="Hello. What’s on your mind?";
   const copy=document.createElement("p");
