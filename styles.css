@@ -1045,8 +1045,8 @@ footer>p,footer small,footer a{font-size:10px;line-height:1.8}
 @keyframes kx-balloon-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
 
 
-/* December 2026 Christmas hero typography refinement */
-.christmas-hero .christmas-hero-copy .eyebrow{color:#a9272c!important;}
-.christmas-hero .christmas-hero-copy h1{color:#073d2b!important;}
-.christmas-hero .christmas-hero-copy h1 em{color:#b78b37!important;}
-.christmas-hero .christmas-hero-copy>p:not(.eyebrow){color:#526257!important;}
+/* December 2026 Christmas hero typography — balanced for deep green background */
+.christmas-hero .christmas-hero-copy .eyebrow{color:#e8d49b!important;}
+.christmas-hero .christmas-hero-copy h1{color:#f7f1df!important;}
+.christmas-hero .christmas-hero-copy h1 em{color:#e2c46c!important;}
+.christmas-hero .christmas-hero-copy>p:not(.eyebrow){color:#e0e8e2!important;}
