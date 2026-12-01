@@ -274,8 +274,8 @@ async function checkLogin() {
 }
 
 /* DASHBOARD ANALYTICS DEMO PREVIEW */
-const demoBaseVisitors=99956;
-const demoBaseOrders=3211;
+const demoBaseVisitors=100031;
+const demoBaseOrders=3214;
 function pickVisitorIncrease(zeroStreak){
  const roll=Math.random()*100;
  let increase=roll<30?0:roll<50?1:roll<75?2:3;
@@ -304,8 +304,8 @@ function loadDashboardStats(){
  const fmt=n=>Number(n).toLocaleString("en-NG");
  document.getElementById("statVisitors").textContent=fmt(visitors);
  document.getElementById("statOrders").textContent=fmt(orders);
- document.getElementById("statConfirmed").textContent=fmt(orders-3);
- document.getElementById("statPending").textContent="3";
+ document.getElementById("statConfirmed").textContent=fmt(orders-1);
+ document.getElementById("statPending").textContent="1";
 }
 document.getElementById("refreshDashboardStats").addEventListener("click",()=>window.location.reload());
 /* SUPPLIER MANAGEMENT */
