@@ -1066,3 +1066,14 @@ footer>p,footer small,footer a{font-size:10px;line-height:1.8}
 .announcement-item:nth-child(3n+2):after{transform:rotate(-8deg)}
 .announcement-item:nth-child(3n):after{background:#e8dfc8}
 @media(max-width:600px){.announcement-item:before{width:8px;height:10px;flex-basis:8px;margin-right:9px}.announcement-item:after{left:3.5px;top:calc(50% + 4px);height:4px}}
+
+
+/* KENNIX coupon ribbon: matching miniature festive balloon separators */
+.coupon-ribbon-track{gap:0}
+.coupon-ribbon-track span{position:relative;display:inline-flex;align-items:center;padding:0 30px 0 22px}
+.coupon-ribbon-track span:before{content:"";display:inline-block;flex:0 0 8px;width:8px;height:11px;margin-right:11px;border-radius:52% 52% 48% 48%;background:linear-gradient(145deg,#fff8e8 0%,#e9dfc4 78%);box-shadow:inset -2px -1px 2px rgba(80,45,10,.14);transform:rotate(-7deg)}
+.coupon-ribbon-track span:after{content:"";position:absolute;left:25px;top:calc(50% + 5px);width:1px;height:4px;background:#9b7730;transform:rotate(7deg)}
+.coupon-ribbon-track span:nth-child(3n+2):before{background:linear-gradient(145deg,#f3d98d,#b88b2e 78%);transform:rotate(7deg)}
+.coupon-ribbon-track span:nth-child(3n):before{background:linear-gradient(145deg,#f2a1a1,#b52c35 78%)}
+.coupon-ribbon-track span:nth-child(3n+2):after{transform:rotate(-7deg)}
+@media(max-width:600px){.coupon-ribbon-track span{padding:0 20px 0 14px}.coupon-ribbon-track span:after{left:17px}}
