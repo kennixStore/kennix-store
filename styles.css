@@ -1055,3 +1055,14 @@ footer>p,footer small,footer a{font-size:10px;line-height:1.8}
 /* Christmas homepage CTA contrast and arrow removal */
 .christmas-hero-copy a.primary-btn{background:linear-gradient(110deg,#073d2b,#0d5a3d)!important;color:#f0d88d!important;border:1px solid #d7b65d!important;}
 .christmas-hero-copy a.primary-btn:hover,.christmas-hero-copy a.primary-btn:focus-visible{color:#fff3cf!important;background:#0a5038!important;}
+
+
+/* KENNIX festive announcement: miniature red, champagne and cream balloon separators */
+.announcement-item{position:relative;display:inline-flex;align-items:center;white-space:nowrap}
+.announcement-item:before{content:"";display:inline-block;flex:0 0 9px;width:9px;height:12px;margin-right:12px;border-radius:52% 52% 48% 48%;background:linear-gradient(145deg,#f4dfaa 0%,#d7b65d 72%);box-shadow:inset -2px -1px 2px rgba(80,45,10,.16);transform:rotate(-8deg);position:relative}
+.announcement-item:after{content:"";position:absolute;left:4px;top:calc(50% + 5px);width:1px;height:5px;background:#e7d49a;transform:rotate(8deg);opacity:.9}
+.announcement-item:nth-child(3n+2):before{background:linear-gradient(145deg,#f4a0a0,#b52c35 75%);transform:rotate(8deg)}
+.announcement-item:nth-child(3n):before{background:linear-gradient(145deg,#fff8e8,#e8dfc8 78%);transform:rotate(-5deg)}
+.announcement-item:nth-child(3n+2):after{transform:rotate(-8deg)}
+.announcement-item:nth-child(3n):after{background:#e8dfc8}
+@media(max-width:600px){.announcement-item:before{width:8px;height:10px;flex-basis:8px;margin-right:9px}.announcement-item:after{left:3.5px;top:calc(50% + 4px);height:4px}}
