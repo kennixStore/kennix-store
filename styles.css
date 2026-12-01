@@ -1043,3 +1043,10 @@ footer>p,footer small,footer a{font-size:10px;line-height:1.8}
 @media(max-width:480px){.kx-christmas-welcome-art{height:101px;gap:7px}.kx-welcome-balloon{width:37px;height:49px}.kx-welcome-balloon.balloon-gold{width:42px;height:56px}.kx-welcome-balloon.balloon-cream{width:35px;height:47px}}
 @media(prefers-reduced-motion:no-preference){.kx-welcome-balloon{animation:kx-balloon-float 3.6s ease-in-out infinite}.kx-welcome-balloon:nth-child(2){animation-delay:-.8s}.kx-welcome-balloon:nth-child(3){animation-delay:-1.5s}.kx-welcome-balloon:nth-child(4){animation-delay:-.4s}.kx-welcome-balloon:nth-child(5){animation-delay:-1.1s}}
 @keyframes kx-balloon-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+
+
+/* December 2026 Christmas hero typography refinement */
+.christmas-hero .christmas-hero-copy .eyebrow{color:#a9272c!important;}
+.christmas-hero .christmas-hero-copy h1{color:#073d2b!important;}
+.christmas-hero .christmas-hero-copy h1 em{color:#b78b37!important;}
+.christmas-hero .christmas-hero-copy>p:not(.eyebrow){color:#526257!important;}
