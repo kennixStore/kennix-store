@@ -1050,3 +1050,8 @@ footer>p,footer small,footer a{font-size:10px;line-height:1.8}
 .christmas-hero .christmas-hero-copy h1{color:#f7f1df!important;}
 .christmas-hero .christmas-hero-copy h1 em{color:#e2c46c!important;}
 .christmas-hero .christmas-hero-copy>p:not(.eyebrow){color:#e0e8e2!important;}
+
+
+/* Christmas homepage CTA contrast and arrow removal */
+.christmas-hero-copy a.primary-btn{background:linear-gradient(110deg,#073d2b,#0d5a3d)!important;color:#f0d88d!important;border:1px solid #d7b65d!important;}
+.christmas-hero-copy a.primary-btn:hover,.christmas-hero-copy a.primary-btn:focus-visible{color:#fff3cf!important;background:#0a5038!important;}
