@@ -372,6 +372,9 @@ function setupChristmasWelcome(){
 function startKennixLoader(onComplete){
  const root=get("kennix-page-loader"),intro=get("kennix-video-intro"),video=get("kennix-christmas-video"),sound=get("kennix-video-sound");
  if(!root){onComplete?.();return}
+ if(document.documentElement.classList.contains("kx-skip-intro")){
+  intro?.remove();root.remove();onComplete?.();return;
+ }
  let started=false;
  let fallback;
  const beginLoader=()=>{
