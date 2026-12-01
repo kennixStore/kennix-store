@@ -382,7 +382,7 @@ function startKennixLoader(onComplete){
   let value=0;const startedAt=Date.now();
   const tick=setInterval(()=>{
    const elapsed=Date.now()-startedAt;
-   value=elapsed<10000?Math.min(99,Math.round(elapsed/10000*99)):elapsed<11000?99:100;
+   value=elapsed<3000?Math.min(99,Math.round(elapsed/3000*99)):100;
    if(fill)fill.style.width=value+"%";if(number)number.textContent=value+"%";
    if(value===100){
     clearInterval(tick);
