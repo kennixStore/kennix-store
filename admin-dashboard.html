@@ -67,6 +67,10 @@ img{max-width:100%;height:100px;object-fit:cover;display:block}
 @keyframes kennixLoadingIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.kennix-bag,.kennix-bag:after,.kennix-welcome,.kennix-loading{animation:none}.kennix-progress-track span{transition:none}}
 </style>
+<script>
+(()=>{const key="kennix_last_exit_at_v1",windowMs=5*60*1000;try{const last=Number(localStorage.getItem(key)||0);if(last&&Date.now()-last<windowMs)document.documentElement.classList.add("kx-skip-intro")}catch{};window.addEventListener("pagehide",()=>{try{localStorage.setItem(key,String(Date.now()))}catch{}})})();
+</script>
+<style>.kx-skip-intro .kennix-loader,.kx-skip-intro #kennix-video-intro{display:none!important}</style>
 </head>
 <body><div id="kennix-page-loader" class="kennix-loader" role="status" aria-live="polite">
  <section class="kennix-welcome" aria-label="Welcome to KENNIX">
@@ -985,6 +989,6 @@ document.getElementById("refreshKennixReferrals")?.addEventListener("click",asyn
   }
 })();
 </script><script>
-(()=>{const root=document.getElementById("kennix-page-loader");if(!root)return;const fill=document.getElementById("kennix-progress-fill"),number=document.getElementById("kennix-progress-number");let value=0;const started=Date.now();const tick=setInterval(()=>{const elapsed=Date.now()-started;value=elapsed<2600?Math.min(99,Math.round(elapsed/2600*99)):elapsed<3050?99:100;if(fill)fill.style.width=value+"%";if(number)number.textContent=value+"%";if(value===100){clearInterval(tick);setTimeout(()=>{root.classList.add("is-hidden");setTimeout(()=>root.remove(),450)},180)}},45)})();
+(()=>{const root=document.getElementById("kennix-page-loader");if(!root)return;if(document.documentElement.classList.contains("kx-skip-intro")){root.remove();return}const fill=document.getElementById("kennix-progress-fill"),number=document.getElementById("kennix-progress-number");let value=0;const started=Date.now();const tick=setInterval(()=>{const elapsed=Date.now()-started;value=elapsed<2600?Math.min(99,Math.round(elapsed/2600*99)):elapsed<3050?99:100;if(fill)fill.style.width=value+"%";if(number)number.textContent=value+"%";if(value===100){clearInterval(tick);setTimeout(()=>{root.classList.add("is-hidden");setTimeout(()=>root.remove(),450)},180)}},45)})();
 </script></body>
 </html>
