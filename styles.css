@@ -501,7 +501,7 @@ body{font-family:var(--sans)}
 }
 .kennix-advance-message span{display:inline-block;margin-left:4px;font-size:1.1em}
 .kennix-welcome-name{letter-spacing:.16em}
-.kennix-santa-hat{width:47px;height:34px;left:-2px;top:-29px;transform:translate(0,0) rotate(-24deg)}
+.kennix-santa-hat{width:47px;height:34px;left:-5px;top:-25px;transform:translate(0,0) rotate(-18deg);transform-origin:18% 100%}
 .kennix-santa-hat:before{
  left:8px;top:0;width:32px;height:29px;border-radius:88% 12% 18% 12%;
  background:linear-gradient(112deg,transparent 0 20%,#ffffff22 21% 24%,transparent 26%),linear-gradient(135deg,#f04a40 0%,#c51c24 48%,#7f1018 100%);
