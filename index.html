@@ -60,7 +60,7 @@ window.addEventListener("beforeinstallprompt", event => {
 </script>
 
 <script>
-(()=>{const key="kennix_last_exit_at_v1",windowMs=5*60*1000;try{const last=Number(localStorage.getItem(key)||0);if(last&&Date.now()-last<windowMs)document.documentElement.classList.add("kx-skip-intro")}catch{};window.addEventListener("pagehide",()=>{try{localStorage.setItem(key,String(Date.now()))}catch{}})})();
+(()=>{const key="kennix_last_exit_at_v2",windowMs=24*60*60*1000;try{const last=Number(localStorage.getItem(key)||0);if(last&&Date.now()-last<windowMs)document.documentElement.classList.add("kx-skip-intro")}catch{};window.addEventListener("pagehide",()=>{try{localStorage.setItem(key,String(Date.now()))}catch{}})})();
 </script>
 <style>.kx-skip-intro .kennix-loader,.kx-skip-intro #kennix-video-intro{display:none!important}</style>
 </head><body>
