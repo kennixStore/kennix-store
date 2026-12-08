@@ -62,7 +62,18 @@ window.addEventListener("beforeinstallprompt", event => {
 <script>
 (()=>{const key="kennix_last_exit_at_v2",windowMs=5*60*1000;try{const last=Number(localStorage.getItem(key)||0);if(last&&Date.now()-last<windowMs)document.documentElement.classList.add("kx-skip-intro")}catch{};window.addEventListener("pagehide",()=>{try{localStorage.setItem(key,String(Date.now()))}catch{}})})();
 </script>
-<style>.kx-skip-intro .kennix-loader,.kx-skip-intro #kennix-video-intro{display:none!important}</style>
+<style>.kx-skip-intro .kennix-loader,.kx-skip-intro #kennix-video-intro{display:none!important}/* KENNIX approved Christmas loading artwork — exact supplied composition */
+.kennix-christmas-art-loader{background:#031b13 url("kennix-christmas-loader.webp") center center/cover no-repeat!important;display:block!important;padding:0!important;gap:0!important;overflow:hidden!important;font-family:"Playfair Display",Georgia,serif!important}
+.kennix-christmas-art-loader:before{content:"";position:absolute;left:23.5%;top:80.2%;width:53.5%;height:14.5%;background:rgba(2,24,17,.97);border-radius:4px;z-index:1}
+.kennix-live-loading{position:absolute;z-index:2;left:28.3%;top:82.4%;width:42.3%;height:4.4%;display:flex;align-items:center}
+.kennix-live-progress-track{position:relative;width:100%;height:100%;border:2px solid #b58a37;border-radius:30px;background:linear-gradient(180deg,#091b12,#03130e);box-shadow:0 0 8px #d5a94a55,inset 0 1px 3px #000;overflow:hidden}
+.kennix-live-progress-track span{display:block;width:0;height:100%;border-radius:30px;background:linear-gradient(180deg,#fff0b0 0%,#e9c66a 35%,#c38b2d 100%);box-shadow:0 0 12px #f5d47a;transition:width .12s linear}
+.kennix-live-progress-number{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);color:#f1d58c;font:500 clamp(12px,2vw,27px)/1 "Playfair Display",Georgia,serif;white-space:nowrap}
+.kennix-live-loading-label{position:absolute;left:0;right:0;top:calc(100% + 15px);text-align:center;color:#f0d58d;font:500 clamp(9px,1.5vw,21px)/1 "Playfair Display",Georgia,serif;letter-spacing:.22em;white-space:nowrap}
+@media(max-width:600px){.kennix-christmas-art-loader{background-position:center center!important}.kennix-christmas-art-loader:before{left:14%;top:80.5%;width:72%;height:14%}.kennix-live-loading{left:20%;top:82.5%;width:57%;height:4.2%}.kennix-live-progress-number{left:calc(100% + 5px);font-size:clamp(10px,3vw,15px)}.kennix-live-loading-label{top:calc(100% + 9px);font-size:clamp(8px,2.2vw,12px);letter-spacing:.16em}}
+@media(max-height:500px) and (orientation:landscape){.kennix-christmas-art-loader{background-size:cover!important}}
+@media(prefers-reduced-motion:reduce){.kennix-live-progress-track span{transition:none}}
+</style>
 </head><body>
 <div id="kennix-video-intro" class="kennix-video-intro" aria-label="KENNIX Christmas video intro">
  <video id="kennix-christmas-video" autoplay muted playsinline preload="auto">
@@ -70,16 +81,12 @@ window.addEventListener("beforeinstallprompt", event => {
  </video>
  <button type="button" id="kennix-video-sound" class="kennix-video-sound" aria-label="Turn sound on">♫ SOUND OFF</button>
 </div>
-<div id="kennix-page-loader" class="kennix-loader" role="status" aria-live="polite">
- <section class="kennix-welcome" aria-label="Welcome to KENNIX">
-  <div class="kennix-welcome-name"><span class="kennix-first-k">K<span class="kennix-santa-hat" aria-hidden="true"><i></i></span></span>ENNIX</div>
-  <p class="kennix-advance-message">MERRY CHRISTMAS IN ADVANCE! <span aria-hidden="true">🎉</span></p>
- </section>
- <section class="kennix-loading" aria-label="Loading store">
-  <div class="kennix-loader-scene"><div class="kennix-bag" aria-label="KENNIX Christmas gift bag"><span class="kennix-bag-shine"></span><span class="kennix-bag-ribbon" aria-hidden="true"></span></div></div>
-  <div class="kennix-progress-track"><span id="kennix-progress-fill"></span></div>
-  <div class="kennix-progress-meta"><span>LOADING YOUR EXPERIENCE</span><strong id="kennix-progress-number">0%</strong></div>
- </section>
+<div id="kennix-page-loader" class="kennix-loader kennix-christmas-art-loader" role="status" aria-live="polite" aria-label="KENNIX Christmas loading screen">
+ <div class="kennix-live-loading" aria-label="Loading store">
+  <div class="kennix-live-progress-track"><span id="kennix-progress-fill"></span></div>
+  <strong id="kennix-progress-number" class="kennix-live-progress-number">0%</strong>
+  <span class="kennix-live-loading-label">LOADING...</span>
+ </div>
 </div>
 
 <div class="announcement" aria-label="KENNIX store updates"><div class="announcement-track"><span class="announcement-item xmas-live">DECEMBER PROMO IS NOW LIVE</span><span class="announcement-item xmas-live">THE KENNIX CHRISTMAS COLLECTION IS HERE</span><span class="announcement-item offer">13% OFF YOUR FIRST PURCHASE</span><span class="announcement-item delivery">DELIVERY IN 7–18 DAYS AFTER PAYMENT CONFIRMATION</span><span class="announcement-item joggers">JOGGERS PROMO PRICE · NOV 30 – DEC 13</span><span class="announcement-item referral">INVITE 5 FRIENDS TO SHOP · EARN ₦1,500</span><span class="announcement-item discover">DISCOVER MORE WITH KENNIX · EXPLORE, COMPARE &amp; FIND YOUR NEXT FAVOURITE</span><span class="announcement-item brand-note">KENNIX — YOUR WORLD. YOUR STYLE. YOUR CHOICE.</span></div></div>
