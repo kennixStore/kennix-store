@@ -70,13 +70,19 @@ window.addEventListener("beforeinstallprompt", event => {
 .kennix-live-progress-track span{display:block;width:0;height:100%;border-radius:30px;background:linear-gradient(180deg,#fff0b0 0%,#e9c66a 35%,#c38b2d 100%);box-shadow:0 0 12px #f5d47a;transition:width .12s linear}
 .kennix-live-progress-number{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);color:#f1d58c;font:500 clamp(12px,2vw,27px)/1 "Playfair Display",Georgia,serif;white-space:nowrap}
 .kennix-live-loading-label{position:absolute;left:0;right:0;top:calc(100% + 15px);text-align:center;color:#f0d58d;font:500 clamp(9px,1.5vw,21px)/1 "Playfair Display",Georgia,serif;letter-spacing:.22em;white-space:nowrap}
+/* Full-screen, fully opaque loader: keep the storefront completely behind it. */
+.kennix-christmas-art-loader{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;z-index:20000!important;box-sizing:border-box!important;background-color:#031b13!important;opacity:0;visibility:visible;pointer-events:auto}
+.kennix-christmas-art-loader.is-revealing{opacity:1!important;visibility:visible!important}
+.kennix-christmas-art-loader.is-hidden{opacity:0!important;visibility:hidden!important;pointer-events:none}
+.kx-loader-cleanup{display:none}
 .kx-mobile-loader-copy{display:none}
 @media(max-width:600px){
  .kennix-christmas-art-loader{background:#031b13 url("IMG-20261208-WA0019.jpg") center center/100% 100% no-repeat!important}
- .kennix-christmas-art-loader:before{content:"";position:absolute;z-index:1;left:7%;right:7%;top:48.5%;height:20%;background:linear-gradient(180deg,#031b13 0%,#052419 18%,#052419 82%,#031b13 100%);border:0;border-radius:0}
- .kx-mobile-loader-copy{display:flex;position:absolute;z-index:2;left:8%;right:8%;top:52.2%;height:5%;align-items:center;justify-content:center;text-align:center}
+ /* One soft, full-width colour blend hides the artwork's baked-in tagline, divider, greeting and sample progress bar. */
+ .kx-loader-cleanup{display:block;position:absolute;z-index:1;left:0;right:0;top:51%;height:21%;background:linear-gradient(180deg,rgba(3,27,19,0) 0%,rgba(3,27,19,.97) 13%,#031b13 24%,#031b13 83%,rgba(3,27,19,.96) 94%,rgba(3,27,19,0) 100%);pointer-events:none}
+ .kx-mobile-loader-copy{display:flex;position:absolute;z-index:2;left:8%;right:8%;top:56.5%;height:5%;align-items:center;justify-content:center;text-align:center}
  .kx-mobile-greeting{font:500 clamp(14px,3.6vw,18px)/1.2 "Playfair Display",Georgia,serif;color:#e8cc8c;white-space:nowrap}
- .kennix-live-loading{left:17%;top:63.5%;width:58%;height:2.8%;z-index:3}
+ .kennix-live-loading{left:19%;top:65.1%;width:57%;height:2.6%;z-index:3}
  .kennix-live-progress-track{border-width:1.5px;box-shadow:0 0 5px #d5a94a44,inset 0 1px 3px #000}
  .kennix-live-progress-number{left:calc(100% + 6px);font-size:clamp(10px,2.7vw,14px)}
  .kennix-live-loading-label{top:calc(100% + 7px);font-size:clamp(7px,1.9vw,10px);letter-spacing:.14em}
@@ -92,6 +98,7 @@ window.addEventListener("beforeinstallprompt", event => {
  <button type="button" id="kennix-video-sound" class="kennix-video-sound" aria-label="Turn sound on">♫ SOUND OFF</button>
 </div>
 <div id="kennix-page-loader" class="kennix-loader kennix-christmas-art-loader" role="status" aria-live="polite" aria-label="KENNIX Christmas loading screen">
+ <div class="kx-loader-cleanup" aria-hidden="true"></div>
  <div class="kx-mobile-loader-copy" aria-hidden="true"><span class="kx-mobile-greeting">Merry Christmas in advance</span></div>
  <div class="kennix-live-loading" aria-label="Loading store">
   <div class="kennix-live-progress-track"><span id="kennix-progress-fill"></span></div>
