@@ -380,7 +380,11 @@ function startKennixLoader(onComplete){
  const beginLoader=()=>{
   if(started)return;started=true;
   root.classList.add("is-revealing");
-  if(intro){intro.classList.add("is-fading");setTimeout(()=>intro.remove(),1500)}
+  if(intro){
+   /* Keep both layers present for a full crossfade from Santa video to the artwork. */
+   intro.classList.add("is-fading");
+   setTimeout(()=>intro.remove(),2100);
+  }
   const fill=get("kennix-progress-fill"),number=get("kennix-progress-number");
   let value=0;const startedAt=Date.now();
   const tick=setInterval(()=>{

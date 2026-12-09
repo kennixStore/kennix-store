@@ -469,7 +469,7 @@ body{font-family:var(--sans)}
  opacity:0;visibility:visible;transition:opacity 1.45s cubic-bezier(.22,.61,.36,1),visibility 1.45s ease;
  overflow:hidden;isolation:isolate;
 }
-.kennix-loader.is-revealing{opacity:1;visibility:visible}
+.kennix-loader.is-revealing{opacity:1;visibility:visible;transition:opacity 2s cubic-bezier(.22,.61,.36,1),visibility 2s ease}
 .kennix-loader:before{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
  background:
@@ -524,8 +524,8 @@ body{font-family:var(--sans)}
 .kennix-bag-ribbon:after{right:-13px;transform:scaleX(-1) rotate(28deg)}
 .kennix-bag-shine{left:8px;top:19px;width:5px;height:28px;background:#ffffff35;filter:blur(1px)}
 @keyframes kennixGiftBagTurn{0%,100%{transform:rotateY(-9deg) rotateZ(-2deg) translateY(0)}50%{transform:rotateY(9deg) rotateZ(2deg) translateY(-4px)}}
-.kennix-video-intro{transition:opacity 1.45s cubic-bezier(.22,.61,.36,1),visibility 1.45s ease}
-.kennix-video-intro.is-fading{opacity:0;visibility:hidden;filter:blur(2px)}
+.kennix-video-intro{transition:opacity 2s cubic-bezier(.22,.61,.36,1),visibility 2s ease,filter 2s ease,transform 2s ease}
+.kennix-video-intro.is-fading{opacity:0;visibility:hidden;filter:blur(4px);transform:scale(1.012)}
 .kennix-loader.is-hidden{opacity:0;visibility:hidden;transition:opacity 1.35s cubic-bezier(.22,.61,.36,1),visibility 1.35s ease}
 .site-header .brand,footer .brand{position:relative}
 .site-header .brand:before,footer .brand:before{
