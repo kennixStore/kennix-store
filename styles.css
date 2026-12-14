@@ -1077,3 +1077,20 @@ footer>p,footer small,footer a{font-size:10px;line-height:1.8}
 .coupon-ribbon-track span:nth-child(3n):before{background:linear-gradient(145deg,#f2a1a1,#b52c35 78%)}
 .coupon-ribbon-track span:nth-child(3n+2):after{transform:rotate(-7deg)}
 @media(max-width:600px){.coupon-ribbon-track span{padding:0 20px 0 14px}.coupon-ribbon-track span:after{left:17px}}
+
+
+/* KENNIX catalogue readability: keep the shop in a true light colour scheme */
+:root{color-scheme:light!important}
+html,body{color-scheme:light!important}
+body{background:#f6f5f0!important;color:#17231d!important}
+.shop-section{background:#f6f5f0!important;color:#17231d!important}
+.shop-section .section-top h2{color:#17231d!important}
+.shop-section .section-top h2 em{color:#0b5139!important}
+.shop-section .filter{color:#445248!important}
+.shop-section .filter.active{background:#073d2b!important;color:#fff!important}
+.shop-section .sort-label{color:#536057!important}
+.shop-section .sort-label select{color:#17231d!important;background:#f6f5f0!important}
+.shop-section .product-info h3{color:#173b2b!important}
+.shop-section .product-info p{color:#58675d!important}
+.shop-section .price{color:#173b2b!important}
+.shop-section .product-tag{color:#173b2b!important;background:#fff!important}
