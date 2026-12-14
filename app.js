@@ -10,7 +10,7 @@ function getDb(){
 let products=[],cart=[],activeCategory="All",searchText="",sortMode="featured",promoIndex=0,promoTimer,activeProduct=null,productVariants=[],selectedVariant=null,selectedQuantity=1;
 const get=id=>document.getElementById(id);
 const money=n=>"₦"+Number(n||0).toLocaleString("en-NG");
-const categoryKey=v=>{v=String(v||"").trim().toLowerCase();return ["clothes","clothings","apparel","december promo"].includes(v)?"clothing":v};
+const categoryKey=v=>{v=String(v||"").trim().toLowerCase();return ["clothes","clothings","apparel"].includes(v)?"clothing":v};
 function message(text){const box=get("product-grid");if(!box)return;box.replaceChildren();const p=document.createElement("p");p.className="empty-products";p.textContent=text;box.append(p)}
 async function loadProducts(){try{const {data,error}=await getDb().from("products").select("*").eq("Is_active",true);if(error)throw error;products=data||[];try{const ids=products.map(p=>p.id);if(ids.length){const v=await getDb().from("product_variants").select("id,product_id,color,size,stock_quantity,price,compare_at_price,sku,is_active").in("product_id",ids).eq("is_active",true).gt("stock_quantity",0);if(v.error)throw v.error;productVariants=v.data||[]}}catch(variantError){console.warn("Variant inventory is unavailable; showing standard product listings.",variantError);productVariants=[]}renderProducts();renderHomeCollections();loadHomepageReviews()}catch(e){console.error(e);message("Products could not load. Please refresh and try again.")}}
 function renderProducts(){const box=get("product-grid");if(!box)return;box.replaceChildren();let list=products.filter(p=>(activeCategory==="All"||categoryKey(p.Category)===categoryKey(activeCategory))&&[p.Name,p.Category,p.Description].join(" ").toLowerCase().includes(searchText));if(sortMode==="low")list.sort((a,b)=>Number(a.Price)-Number(b.Price));else if(sortMode==="high")list.sort((a,b)=>Number(b.Price)-Number(a.Price));else if(activeCategory==="All")list.sort((a,b)=>(Date.parse(b.created_at||b.createdAt||"")||0)-(Date.parse(a.created_at||a.createdAt||"")||0));if(!list.length){message(products.length?"No products match your selection.":"No active products yet. Please check back soon.");return}
@@ -59,28 +59,6 @@ function renderHomeCollections(){
  });
  setupCategoryPhotos();
 }
-function renderJoggersPromoCollection(){
- const box=get("joggers-promo-grid"),count=get("joggers-promo-count");if(!box)return;
- const clothing=products.filter(p=>String(p.Category||"").trim().toLowerCase()==="december promo");
- box.replaceChildren();if(count)count.textContent=clothing.length+" PROMO ITEM"+(clothing.length===1?"":"S");
- if(!clothing.length){const empty=document.createElement("p");empty.className="joggers-empty";empty.textContent="Promotional clothing items will appear here shortly.";box.append(empty);return}
- clothing.forEach((p,index)=>{
-  const card=document.createElement("article");card.className="joggers-product-card";card.tabIndex=0;
-  const art=document.createElement("button");art.type="button";art.className="joggers-product-image";art.setAttribute("aria-label","View "+(p.Name||"promotional item"));
-  if(p.Image_Url){const img=document.createElement("img");img.src=p.Image_Url;img.alt=p.Name||"KENNIX promotional clothing";img.loading=index<4?"eager":"lazy";img.onerror=()=>{img.remove();art.textContent="KENNIX"};art.append(img)}else art.textContent="KENNIX";
-  const badge=document.createElement("span");badge.className="joggers-promo-badge";badge.setAttribute("aria-label","Promo");const badgeText=document.createElement("strong");badgeText.textContent="PROMO";badge.append(badgeText);art.append(badge);
-  const info=document.createElement("div");info.className="joggers-product-info";
-  const category=document.createElement("small");category.textContent="KENNIX DECEMBER PROMO";
-  const name=document.createElement("h4");name.textContent=p.Name||"Product";
-  const price=document.createElement("strong");price.textContent=money(p.Price);
-  const view=document.createElement("button");view.type="button";view.className="joggers-product-view";view.textContent="VIEW ITEM";
-  const open=()=>{try{openProduct(p)}catch(error){console.error("Could not open promotional product details:",error);toast("This item could not be opened. Please try again.")}};
-  art.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();open()});
-  view.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();open()});
-  card.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target===card){e.preventDefault();open()}});
-  info.append(category,name,price,view);card.append(art,info);box.append(card);
- });
-}
 function setupCategoryPhotos(){
  const categories=[["Clothes",["clothing","clothes","apparel"]],["Shoes",["shoes","footwear"]],["Bags",["bags","bag"]],["Accessories",["accessories","accessory"]],["Phones",["phones","phone"]],["Phone Accessories",["phone accessories","phone accessory"]],["Networking & Internet",["networking & internet","networking","internet"]],["Power & Energy",["power & energy","power","energy"]],["Home Appliances",["home appliances","appliances"]]];
  document.querySelectorAll(".category-strip a[data-filter]").forEach(link=>{
@@ -91,9 +69,7 @@ function setupCategoryPhotos(){
   const img=document.createElement("img");img.src=product.Image_Url;img.alt="";img.loading="lazy";img.className="category-photo";
   link.prepend(img);
  });
- const promo=document.querySelector(".joggers-category-card");
- const promoImage="https://images.pexels.com/photos/15510627/pexels-photo-15510627.jpeg?auto=compress&cs=tinysrgb&w=1200";
- if(promo){promo.classList.add("has-category-photo");const img=document.createElement("img");img.src=promoImage;img.alt="Model wearing the December Joggers Promo";img.loading="lazy";img.className="category-photo";promo.prepend(img)}
+
 }
 async function loadHomepageReviews(){
  const track=get("home-review-track");if(!track)return;
@@ -111,13 +87,6 @@ async function loadHomepageReviews(){
    card.append(stars,quote,name,verified);track.append(card);
   });
  }catch(err){console.warn("Homepage reviews unavailable",err);track.replaceChildren();const msg=document.createElement("p");msg.className="review-loading";msg.textContent="Customer reviews are temporarily unavailable.";track.append(msg)}
-}
-function setupJoggersCountdown(){
- const node=get("joggers-countdown");if(!node)return;
- const start=new Date("2026-11-30T00:00:00+01:00"),end=new Date("2026-12-14T00:00:00+01:00");
- const tick=()=>{const now=new Date();let target=now<start?start:end;let diff=Math.max(0,target-now);const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),mins=Math.floor(diff%3600000/60000),secs=Math.floor(diff%60000/1000);
-  node.innerHTML=now<start?"SALE STARTS IN <strong>"+days+"d "+hours+"h "+mins+"m "+secs+"s</strong>":now<end?"SALE ENDS IN <strong>"+days+"d "+hours+"h "+mins+"m "+secs+"s</strong>":"<strong>SALE ENDED</strong>";
- };tick();setInterval(tick,1000);
 }
 function setCategory(value,scroll=true){activeCategory=value||"All";document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",categoryKey(b.dataset.filter)===categoryKey(activeCategory)));renderProducts();if(scroll)get("shop")?.scrollIntoView({behavior:"smooth"})}
 function setupFilters(){document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();setCategory(b.dataset.filter)}));document.querySelectorAll("[data-shortcut]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();sortMode="featured";if(get("sort"))get("sort").value="featured";setCategory("All",false);get("shop")?.scrollIntoView({behavior:"smooth"})}))}
@@ -412,7 +381,7 @@ function startKennixLoader(onComplete){
  const playPromise=video.play();
  if(playPromise&&typeof playPromise.catch==="function")playPromise.catch(guardedBegin);
 }
-function init(){startKennixLoader(setupTerms);setupMenu();get("open-cart").onclick=openCart;get("close-cart").onclick=closeCart;get("overlay").onclick=()=>{closeCart();closeProduct()};get("modal-close").onclick=closeProduct;document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCart();closeProduct()}});get("checkout-btn").onclick=()=>{if(!cart.length){toast("Your bag is empty.");return}openCheckoutForm()};setupSearch();setupFilters();setupSorting();setupCarousel();setupJoggersCountdown();setupNewsletter();renderCart();loadProducts()}
+function init(){startKennixLoader(setupTerms);setupMenu();get("open-cart").onclick=openCart;get("close-cart").onclick=closeCart;get("overlay").onclick=()=>{closeCart();closeProduct()};get("modal-close").onclick=closeProduct;document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCart();closeProduct()}});get("checkout-btn").onclick=()=>{if(!cart.length){toast("Your bag is empty.");return}openCheckoutForm()};setupSearch();setupFilters();setupSorting();setupCarousel();setupNewsletter();renderCart();loadProducts()}
 
 /* KENNIX secondary shopping features — additive layer; checkout and existing store flows stay intact. */
 const KX_STORE_HOME="https://kennixstore.github.io/kennix-store/";
