@@ -31,7 +31,7 @@ function renderHomeCollections(){
   return card;
  };
  const shelves=[
-  ["new-arrivals-grid",[...new Map([...products.filter(p=>String(p.Category||"").trim().toLowerCase()==="december promo"),...products].sort((a,b)=>(Date.parse(b.created_at||b.createdAt||"")||0)-(Date.parse(a.created_at||a.createdAt||"")||0)).map(p=>[String(p.id),p])).values()].slice(0,8),"No new arrivals yet."],
+  ["new-arrivals-grid",[...products].sort((a,b)=>(Date.parse(b.created_at||b.createdAt||"")||0)-(Date.parse(a.created_at||a.createdAt||"")||0)).slice(0,8),"No new arrivals yet."],
   ["featured-picks-grid",[...products].slice(0,8),"No featured products yet."],
   ["special-offers-grid",products.filter(p=>Number(p.compare_at_price)>Number(p.Price)),"No special offers at the moment."]
  ];
@@ -57,7 +57,6 @@ function renderHomeCollections(){
    start();
   }
  });
- renderJoggersPromoCollection();
  setupCategoryPhotos();
 }
 function renderJoggersPromoCollection(){
