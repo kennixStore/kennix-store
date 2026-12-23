@@ -93,7 +93,19 @@ img{max-width:100%;height:100px;object-fit:cover;display:block}
 <script>
 (()=>{const key="kennix_last_exit_at_v1",windowMs=5*60*1000;try{const last=Number(localStorage.getItem(key)||0);if(last&&Date.now()-last<windowMs)document.documentElement.classList.add("kx-skip-intro")}catch{};window.addEventListener("pagehide",()=>{try{localStorage.setItem(key,String(Date.now()))}catch{}})})();
 </script>
-<style>.kx-skip-intro .kennix-loader,.kx-skip-intro #kennix-video-intro{display:none!important}</style>
+<style>.kx-skip-intro .kennix-loader,.kx-skip-intro #kennix-video-intro{display:none!important}
+/* Mobile analytics layout: give each chart the full dashboard width. */
+@media(max-width:650px){
+ .analytics-grid{grid-template-columns:minmax(0,1fr)!important;width:100%;max-width:100%;gap:14px}
+ .analytics-card{width:100%;min-width:0;padding:16px}
+ .analytics-bars{height:210px;gap:18px;padding:10px 12px 0}
+ .analytics-bar-track{height:150px;width:min(100%,58px)}
+ .analytics-bar-value{font-size:12px}
+ .analytics-bar-label{font-size:11px}
+ .payment-chart-wrap{width:100%;min-height:200px;justify-content:center;gap:28px}
+ .payment-donut{width:156px;height:156px;flex-basis:156px}
+}
+</style>
 </head>
 <body><div id="kennix-page-loader" class="kennix-loader" role="status" aria-live="polite">
  <section class="kennix-welcome" aria-label="Welcome to KENNIX">
