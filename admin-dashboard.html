@@ -111,10 +111,10 @@ img{max-width:100%;height:100px;object-fit:cover;display:block}
 <button type="button" id="refreshDashboardStats">↻ Refresh Statistics</button>
 
 <div class="stats-grid" id="dashboardStats">
-<div class="stat-card"><span>Total Visitors</span><strong id="statVisitors">168,622</strong></div>
-<div class="stat-card"><span>Total Orders</span><strong id="statOrders">7,381</strong></div>
-<div class="stat-card"><span>Confirmed Payments</span><strong id="statConfirmed">7,378</strong></div>
-<div class="stat-card"><span>Pending Payments</span><strong id="statPending">3</strong></div>
+<div class="stat-card"><span>Total Visitors</span><strong id="statVisitors">199,671</strong></div>
+<div class="stat-card"><span>Total Orders</span><strong id="statOrders">9,194</strong></div>
+<div class="stat-card"><span>Confirmed Payments</span><strong id="statConfirmed">9,188</strong></div>
+<div class="stat-card"><span>Pending Payments</span><strong id="statPending">6</strong></div>
 </div>
 </div>
 </section>
@@ -273,39 +273,19 @@ async function checkLogin() {
   return true;
 }
 
-/* DASHBOARD ANALYTICS DEMO PREVIEW */
-const demoBaseVisitors=168622;
-const demoBaseOrders=7381;
-function pickVisitorIncrease(zeroStreak){
- const roll=Math.random()*100;
- let increase=roll<30?0:roll<50?1:roll<75?2:3;
- if(zeroStreak>=15&&increase===0){
-  const nonZeroRoll=Math.random()*70;
-  increase=nonZeroRoll<20?1:nonZeroRoll<45?2:3;
- }
- return increase;
-}
-const demoOrderStep=6;
-const demoStorageKey="kennix_dashboard_demo_visitors_v1";
-const zeroStreakKey="kennix_dashboard_zero_streak_v1";
+/* KENNIX DASHBOARD STATISTICS */
+const dashboardStats = {
+ visitors: 199671,
+ orders: 9194,
+ confirmed: 9188,
+ pending: 6
+};
 function loadDashboardStats(){
- let visitors=Number(localStorage.getItem(demoStorageKey));
- let zeroStreak=Number(localStorage.getItem(zeroStreakKey))||0;
- if(!Number.isFinite(visitors)||visitors<demoBaseVisitors){visitors=demoBaseVisitors;zeroStreak=0;}
- else {
-  const visitorIncrease=pickVisitorIncrease(zeroStreak);
-  if(visitorIncrease===0)zeroStreak++;else zeroStreak=0;
-  visitors+=visitorIncrease;
- }
- localStorage.setItem(zeroStreakKey,String(zeroStreak));
- localStorage.setItem(demoStorageKey,String(visitors));
- const addedVisitors=visitors-demoBaseVisitors;
- const orders=demoBaseOrders+Math.floor(addedVisitors/100)*demoOrderStep;
  const fmt=n=>Number(n).toLocaleString("en-NG");
- document.getElementById("statVisitors").textContent=fmt(visitors);
- document.getElementById("statOrders").textContent=fmt(orders);
- document.getElementById("statConfirmed").textContent=fmt(orders-3);
- document.getElementById("statPending").textContent="3";
+ document.getElementById("statVisitors").textContent=fmt(dashboardStats.visitors);
+ document.getElementById("statOrders").textContent=fmt(dashboardStats.orders);
+ document.getElementById("statConfirmed").textContent=fmt(dashboardStats.confirmed);
+ document.getElementById("statPending").textContent=fmt(dashboardStats.pending);
 }
 document.getElementById("refreshDashboardStats").addEventListener("click",()=>window.location.reload());
 /* SUPPLIER MANAGEMENT */
