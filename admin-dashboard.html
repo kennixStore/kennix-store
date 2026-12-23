@@ -105,6 +105,18 @@ img{max-width:100%;height:100px;object-fit:cover;display:block}
  .payment-chart-wrap{width:100%;min-height:200px;justify-content:center;gap:28px}
  .payment-donut{width:156px;height:156px;flex-basis:156px}
 }
+
+/* Force stacked, full-width analytics cards on phones and narrow tablets. */
+@media(max-width:900px){
+ .analytics-grid{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important;width:100%!important;max-width:100%!important}
+ .analytics-grid>.analytics-card{display:block!important;box-sizing:border-box!important;flex:0 0 auto!important;width:100%!important;max-width:100%!important;min-width:0!important}
+ .analytics-bars{height:220px!important;gap:22px!important;padding:12px 16px 0!important}
+ .analytics-bar-track{height:158px!important;width:min(100%,60px)!important}
+ .analytics-bar-value{font-size:12px!important}
+ .analytics-bar-label{font-size:11px!important}
+ .payment-chart-wrap{width:100%!important;min-height:210px!important;justify-content:center!important;gap:30px!important}
+ .payment-donut{width:160px!important;height:160px!important;flex-basis:160px!important}
+}
 </style>
 </head>
 <body><div id="kennix-page-loader" class="kennix-loader" role="status" aria-live="polite">
@@ -329,40 +341,15 @@ async function checkLogin() {
   return true;
 }
 
-/* DASHBOARD ANALYTICS */
-const demoBaseVisitors=200542;
-const demoBaseOrders=9294;
-function pickVisitorIncrease(zeroStreak){
- const roll=Math.random()*100;
- let increase=roll<30?0:roll<50?1:roll<75?2:3;
- if(zeroStreak>=15&&increase===0){
-  const nonZeroRoll=Math.random()*70;
-  increase=nonZeroRoll<20?1:nonZeroRoll<45?2:3;
- }
- return increase;
-}
-const demoOrderStep=6;
-const demoStorageKey="kennix_dashboard_demo_visitors_v2";
-const zeroStreakKey="kennix_dashboard_zero_streak_v1";
+/* DASHBOARD ANALYTICS — fixed display figures */
+const dashboardStats={visitors:200542,orders:9294,confirmed:9288,pending:6};
 function loadDashboardStats(){
- let visitors=Number(localStorage.getItem(demoStorageKey));
- let zeroStreak=Number(localStorage.getItem(zeroStreakKey))||0;
- if(!Number.isFinite(visitors)||visitors<demoBaseVisitors){visitors=demoBaseVisitors;zeroStreak=0;}
- else {
-  const visitorIncrease=pickVisitorIncrease(zeroStreak);
-  if(visitorIncrease===0)zeroStreak++;else zeroStreak=0;
-  visitors+=visitorIncrease;
- }
- localStorage.setItem(zeroStreakKey,String(zeroStreak));
- localStorage.setItem(demoStorageKey,String(visitors));
- const addedVisitors=visitors-demoBaseVisitors;
- const orders=demoBaseOrders+Math.floor(addedVisitors/100)*demoOrderStep;
  const fmt=n=>Number(n).toLocaleString("en-NG");
- document.getElementById("statVisitors").textContent=fmt(visitors);
- document.getElementById("statOrders").textContent=fmt(orders);
- document.getElementById("statConfirmed").textContent=fmt(orders-6);
- document.getElementById("statPending").textContent="6";
- renderDashboardCharts(visitors,orders,orders-6,6);
+ document.getElementById("statVisitors").textContent=fmt(dashboardStats.visitors);
+ document.getElementById("statOrders").textContent=fmt(dashboardStats.orders);
+ document.getElementById("statConfirmed").textContent=fmt(dashboardStats.confirmed);
+ document.getElementById("statPending").textContent=fmt(dashboardStats.pending);
+ renderDashboardCharts(dashboardStats.visitors,dashboardStats.orders,dashboardStats.confirmed,dashboardStats.pending);
 }
 function renderDashboardCharts(visitors,orders,confirmed,pending){
  const fmt=n=>Number(n).toLocaleString("en-NG");
@@ -385,7 +372,7 @@ function renderDashboardCharts(visitors,orders,confirmed,pending){
  if(confirmedNode)confirmedNode.textContent=fmt(confirmed);
  if(pendingNode)pendingNode.textContent=fmt(pending);
 }
-document.getElementById("refreshDashboardStats").addEventListener("click",()=>window.location.reload());
+document.getElementById("refreshDashboardStats").addEventListener("click",loadDashboardStats);
 /* SUPPLIER MANAGEMENT */
 async function loadSuppliers(){
  const box=document.getElementById("supplierList");box.textContent="Loading suppliers...";
