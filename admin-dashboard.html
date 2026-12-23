@@ -42,7 +42,30 @@ img{max-width:100%;height:100px;object-fit:cover;display:block}
 .admin-panel input,.admin-panel textarea,.admin-panel select{border-radius:6px}
 .admin-back{width:auto;background:#e9eee8;color:#022c22;padding:9px 13px;margin:0 0 12px}
 @media(max-width:650px){body{padding:10px}.admin-header{padding:17px;border-radius:9px}.admin-header h1{font-size:21px}.admin-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.admin-tab{min-height:82px;padding:11px}.admin-tab strong{font-size:12px}.admin-tab span{font-size:10px}.admin-panel{padding:13px;margin-bottom:12px}}
-.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0;width:100%;align-items:stretch}.stat-card{box-sizing:border-box;min-width:0;min-height:104px;background:#fff;border:1px solid #e7ebe6;border-radius:13px;padding:16px 18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;box-shadow:0 2px 8px #022c2208}.stat-card span{display:block;order:0;margin:0 0 9px;color:#66736b;font-size:13px;font-weight:600;line-height:1.35;text-align:left}.stat-card strong{display:block;order:1;margin:0;color:#022c22;font-size:27px;font-weight:800;line-height:1.15;letter-spacing:-.4px;text-align:left;overflow-wrap:anywhere}@media(max-width:420px){.stats-grid{gap:10px;margin:15px 0}.stat-card{min-height:92px;padding:13px 12px;border-radius:11px}.stat-card span{font-size:11px;margin-bottom:8px;line-height:1.3}.stat-card strong{font-size:23px}}.guide-step{background:#f8faf7;border:1px solid #e1e8df;border-radius:10px;padding:14px;margin:12px 0}.guide-step h3{margin:0 0 8px;color:#022c22}.guide-step ol,.guide-step ul{padding-left:22px;line-height:1.65}.guide-step p{line-height:1.6}
+.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0;width:100%;align-items:stretch}
+.analytics-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;margin:18px 0 4px}
+.analytics-card{box-sizing:border-box;min-width:0;background:#fff;border:1px solid #e7ebe6;border-radius:13px;padding:16px;box-shadow:0 2px 8px #022c2208}
+.analytics-card h3{margin:0 0 5px;color:#022c22;font-size:15px}
+.analytics-subtitle{margin:0 0 18px;color:#7a867e;font-size:11px}
+.analytics-bars{height:190px;display:flex;align-items:flex-end;justify-content:space-around;gap:12px;padding:8px 4px 0;border-bottom:1px solid #e7ebe6}
+.analytics-bar-item{height:100%;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px}
+.analytics-bar-value{font-size:10px;font-weight:700;color:#022c22;text-align:center;overflow-wrap:anywhere}
+.analytics-bar-track{height:135px;width:min(100%,42px);display:flex;align-items:flex-end;background:#f1f4f0;border-radius:7px 7px 0 0;overflow:hidden}
+.analytics-bar-fill{display:block;width:100%;min-height:3px;background:linear-gradient(180deg,#d4af37,#0b4938);border-radius:6px 6px 0 0;transition:height .25s ease}
+.analytics-bar-label{min-height:28px;text-align:center;font-size:10px;line-height:1.3;color:#68766d}
+.payment-chart-wrap{min-height:190px;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.payment-donut{width:142px;height:142px;flex:0 0 142px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#0b4938 0deg 359.765deg,#d4af37 359.765deg 360deg);position:relative}
+.payment-donut:before{content:"";position:absolute;inset:17px;border-radius:50%;background:#fff}
+.payment-donut-center{position:relative;z-index:1;text-align:center;color:#022c22}
+.payment-donut-center strong{display:block;font-size:21px;font-weight:800}
+.payment-donut-center span{font-size:10px;color:#68766d}
+.payment-legend{display:grid;gap:12px;min-width:115px}
+.payment-legend-row{display:flex;align-items:center;gap:8px;font-size:11px;color:#68766d}
+.payment-dot{width:9px;height:9px;flex:0 0 9px;border-radius:3px;background:#0b4938}
+.payment-dot.pending{background:#d4af37}
+.payment-legend-row strong{display:block;color:#022c22;font-size:13px}
+@media(max-width:650px){.analytics-grid{grid-template-columns:1fr;gap:12px}.analytics-card{padding:14px}.analytics-bars{height:180px}.payment-chart-wrap{min-height:170px}}
+.stat-card{box-sizing:border-box;min-width:0;min-height:104px;background:#fff;border:1px solid #e7ebe6;border-radius:13px;padding:16px 18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;box-shadow:0 2px 8px #022c2208}.stat-card span{display:block;order:0;margin:0 0 9px;color:#66736b;font-size:13px;font-weight:600;line-height:1.35;text-align:left}.stat-card strong{display:block;order:1;margin:0;color:#022c22;font-size:27px;font-weight:800;line-height:1.15;letter-spacing:-.4px;text-align:left;overflow-wrap:anywhere}@media(max-width:420px){.stats-grid{gap:10px;margin:15px 0}.stat-card{min-height:92px;padding:13px 12px;border-radius:11px}.stat-card span{font-size:11px;margin-bottom:8px;line-height:1.3}.stat-card strong{font-size:23px}}.guide-step{background:#f8faf7;border:1px solid #e1e8df;border-radius:10px;padding:14px;margin:12px 0}.guide-step h3{margin:0 0 8px;color:#022c22}.guide-step ol,.guide-step ul{padding-left:22px;line-height:1.65}.guide-step p{line-height:1.6}
 /* KENNIX three-second shopping-bag page loader */
 .kennix-loader{position:fixed;inset:0;z-index:20000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(42px,9vh,76px);padding:28px 22px;background:radial-gradient(ellipse at 50% 35%,#174637 0%,#063326 48%,#011710 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease;font-family:'Sora',sans-serif;animation:kennixLoaderFailsafe .5s ease 7.5s forwards}
 .kennix-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none;animation:none}
@@ -115,6 +138,27 @@ img{max-width:100%;height:100px;object-fit:cover;display:block}
 <div class="stat-card"><span>Total Orders</span><strong id="statOrders">9,194</strong></div>
 <div class="stat-card"><span>Confirmed Payments</span><strong id="statConfirmed">9,188</strong></div>
 <div class="stat-card"><span>Pending Payments</span><strong id="statPending">6</strong></div>
+<div class="analytics-grid" aria-label="Store analytics charts">
+ <section class="analytics-card">
+  <h3>Store Overview</h3>
+  <p class="analytics-subtitle">Visitors, orders and confirmed payments</p>
+  <div class="analytics-bars" role="img" aria-label="Bar chart comparing visitors, orders and confirmed payments">
+   <div class="analytics-bar-item"><span class="analytics-bar-value" id="chartVisitorsValue">199,671</span><div class="analytics-bar-track"><span class="analytics-bar-fill" id="chartVisitorsBar" style="height:100%"></span></div><span class="analytics-bar-label">Visitors</span></div>
+   <div class="analytics-bar-item"><span class="analytics-bar-value" id="chartOrdersValue">9,194</span><div class="analytics-bar-track"><span class="analytics-bar-fill" id="chartOrdersBar" style="height:4.6%"></span></div><span class="analytics-bar-label">Orders</span></div>
+   <div class="analytics-bar-item"><span class="analytics-bar-value" id="chartConfirmedValue">9,188</span><div class="analytics-bar-track"><span class="analytics-bar-fill" id="chartConfirmedBar" style="height:4.6%"></span></div><span class="analytics-bar-label">Confirmed</span></div>
+  </div>
+ </section>
+ <section class="analytics-card">
+  <h3>Payment Status</h3>
+  <p class="analytics-subtitle">Confirmed vs pending payments</p>
+  <div class="payment-chart-wrap">
+   <div class="payment-donut" id="paymentDonut" role="img" aria-label="Payment status donut chart"><div class="payment-donut-center"><strong id="paymentRate">99.93%</strong><span>Confirmed</span></div></div>
+   <div class="payment-legend">
+    <div class="payment-legend-row"><span class="payment-dot"></span><div>Confirmed<strong id="chartConfirmedLegend">9,188</strong></div></div>
+    <div class="payment-legend-row"><span class="payment-dot pending"></span><div>Pending<strong id="chartPendingLegend">6</strong></div></div>
+   </div>
+  </div>
+ </section>
 </div>
 </div>
 </section>
@@ -306,6 +350,28 @@ function loadDashboardStats(){
  document.getElementById("statOrders").textContent=fmt(orders);
  document.getElementById("statConfirmed").textContent=fmt(orders-6);
  document.getElementById("statPending").textContent="6";
+ renderDashboardCharts(visitors,orders,orders-6,6);
+}
+function renderDashboardCharts(visitors,orders,confirmed,pending){
+ const fmt=n=>Number(n).toLocaleString("en-NG");
+ const max=Math.max(visitors,orders,confirmed,1);
+ [["Visitors",visitors],["Orders",orders],["Confirmed",confirmed]].forEach(([key,value])=>{
+  const valueNode=document.getElementById("chart"+key+"Value");
+  const barNode=document.getElementById("chart"+key+"Bar");
+  if(valueNode)valueNode.textContent=fmt(value);
+  if(barNode)barNode.style.height=Math.max(2,(value/max)*100)+"%";
+ });
+ const total=confirmed+pending;
+ const rate=total?confirmed/total*100:0;
+ const pendingDegrees=total?pending/total*360:0;
+ const donut=document.getElementById("paymentDonut");
+ if(donut)donut.style.background="conic-gradient(#0b4938 0deg "+(360-pendingDegrees)+"deg,#d4af37 "+(360-pendingDegrees)+"deg 360deg)";
+ const rateNode=document.getElementById("paymentRate");
+ if(rateNode)rateNode.textContent=rate.toFixed(2)+"%";
+ const confirmedNode=document.getElementById("chartConfirmedLegend");
+ const pendingNode=document.getElementById("chartPendingLegend");
+ if(confirmedNode)confirmedNode.textContent=fmt(confirmed);
+ if(pendingNode)pendingNode.textContent=fmt(pending);
 }
 document.getElementById("refreshDashboardStats").addEventListener("click",()=>window.location.reload());
 /* SUPPLIER MANAGEMENT */
