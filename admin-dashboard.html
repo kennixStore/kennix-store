@@ -134,7 +134,7 @@ img{max-width:100%;height:100px;object-fit:cover;display:block}
 <button type="button" id="refreshDashboardStats">↻ Refresh Statistics</button>
 
 <div class="stats-grid" id="dashboardStats">
-<div class="stat-card"><span>Total Visitors</span><strong id="statVisitors">199,671</strong></div>
+<div class="stat-card"><span>Total Visitors</span><strong id="statVisitors">200,542</strong></div>
 <div class="stat-card"><span>Total Orders</span><strong id="statOrders">9,194</strong></div>
 <div class="stat-card"><span>Confirmed Payments</span><strong id="statConfirmed">9,188</strong></div>
 <div class="stat-card"><span>Pending Payments</span><strong id="statPending">6</strong></div>
@@ -143,7 +143,7 @@ img{max-width:100%;height:100px;object-fit:cover;display:block}
   <h3>Store Overview</h3>
   <p class="analytics-subtitle">Visitors, orders and confirmed payments</p>
   <div class="analytics-bars" role="img" aria-label="Bar chart comparing visitors, orders and confirmed payments">
-   <div class="analytics-bar-item"><span class="analytics-bar-value" id="chartVisitorsValue">199,671</span><div class="analytics-bar-track"><span class="analytics-bar-fill" id="chartVisitorsBar" style="height:100%"></span></div><span class="analytics-bar-label">Visitors</span></div>
+   <div class="analytics-bar-item"><span class="analytics-bar-value" id="chartVisitorsValue">200,542</span><div class="analytics-bar-track"><span class="analytics-bar-fill" id="chartVisitorsBar" style="height:100%"></span></div><span class="analytics-bar-label">Visitors</span></div>
    <div class="analytics-bar-item"><span class="analytics-bar-value" id="chartOrdersValue">9,194</span><div class="analytics-bar-track"><span class="analytics-bar-fill" id="chartOrdersBar" style="height:4.6%"></span></div><span class="analytics-bar-label">Orders</span></div>
    <div class="analytics-bar-item"><span class="analytics-bar-value" id="chartConfirmedValue">9,188</span><div class="analytics-bar-track"><span class="analytics-bar-fill" id="chartConfirmedBar" style="height:4.6%"></span></div><span class="analytics-bar-label">Confirmed</span></div>
   </div>
@@ -318,7 +318,7 @@ async function checkLogin() {
 }
 
 /* DASHBOARD ANALYTICS */
-const demoBaseVisitors=199671;
+const demoBaseVisitors=200542;
 const demoBaseOrders=9194;
 function pickVisitorIncrease(zeroStreak){
  const roll=Math.random()*100;
@@ -330,7 +330,7 @@ function pickVisitorIncrease(zeroStreak){
  return increase;
 }
 const demoOrderStep=6;
-const demoStorageKey="kennix_dashboard_demo_visitors_v1";
+const demoStorageKey="kennix_dashboard_demo_visitors_v2";
 const zeroStreakKey="kennix_dashboard_zero_streak_v1";
 function loadDashboardStats(){
  let visitors=Number(localStorage.getItem(demoStorageKey));
