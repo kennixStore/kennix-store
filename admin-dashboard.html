@@ -64,7 +64,9 @@ img{max-width:100%;height:100px;object-fit:cover;display:block}
 .payment-dot{width:9px;height:9px;flex:0 0 9px;border-radius:3px;background:#0b4938}
 .payment-dot.pending{background:#d4af37}
 .payment-legend-row strong{display:block;color:#022c22;font-size:13px}
-.geography-card{grid-column:1/-1}
+.analytics-grid{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;align-items:stretch}
+.analytics-grid>.analytics-card{min-width:0}
+.geography-card{grid-column:2;grid-row:1/3}
 .geo-list{display:grid;gap:13px;margin-top:8px}
 .geo-row{display:grid;gap:6px}
 .geo-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:#56645b}
@@ -72,9 +74,9 @@ img{max-width:100%;height:100px;object-fit:cover;display:block}
 .geo-meta span{color:#022c22;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
 .geo-track{height:9px;background:#edf1ec;border-radius:20px;overflow:hidden}
 .geo-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#0b4938,#d4af37)}
-@media(max-width:900px){.geography-card{grid-column:auto}.geo-list{gap:15px}}
+@media(max-width:900px){.geo-list{gap:15px}}
 
-@media(max-width:650px){.analytics-grid{grid-template-columns:1fr;gap:12px}.analytics-card{padding:14px}.analytics-bars{height:180px}.payment-chart-wrap{min-height:170px}}
+@media(max-width:650px){.analytics-card{padding:12px}.analytics-bars{height:180px}.payment-chart-wrap{min-height:170px}.payment-donut{width:112px;height:112px;flex-basis:112px}.payment-donut:before{inset:13px}.payment-donut-center strong{font-size:17px}}
 .stat-card{box-sizing:border-box;min-width:0;min-height:104px;background:#fff;border:1px solid #e7ebe6;border-radius:13px;padding:16px 18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;box-shadow:0 2px 8px #022c2208}.stat-card span{display:block;order:0;margin:0 0 9px;color:#66736b;font-size:13px;font-weight:600;line-height:1.35;text-align:left}.stat-card strong{display:block;order:1;margin:0;color:#022c22;font-size:27px;font-weight:800;line-height:1.15;letter-spacing:-.4px;text-align:left;overflow-wrap:anywhere}@media(max-width:420px){.stats-grid{gap:10px;margin:15px 0}.stat-card{min-height:92px;padding:13px 12px;border-radius:11px}.stat-card span{font-size:11px;margin-bottom:8px;line-height:1.3}.stat-card strong{font-size:23px}}.guide-step{background:#f8faf7;border:1px solid #e1e8df;border-radius:10px;padding:14px;margin:12px 0}.guide-step h3{margin:0 0 8px;color:#022c22}.guide-step ol,.guide-step ul{padding-left:22px;line-height:1.65}.guide-step p{line-height:1.6}
 /* KENNIX three-second shopping-bag page loader */
 .kennix-loader{position:fixed;inset:0;z-index:20000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(42px,9vh,76px);padding:28px 22px;background:radial-gradient(ellipse at 50% 35%,#174637 0%,#063326 48%,#011710 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease;font-family:'Sora',sans-serif;animation:kennixLoaderFailsafe .5s ease 7.5s forwards}
@@ -104,28 +106,23 @@ img{max-width:100%;height:100px;object-fit:cover;display:block}
 (()=>{const key="kennix_last_exit_at_v1",windowMs=5*60*1000;try{const last=Number(localStorage.getItem(key)||0);if(last&&Date.now()-last<windowMs)document.documentElement.classList.add("kx-skip-intro")}catch{};window.addEventListener("pagehide",()=>{try{localStorage.setItem(key,String(Date.now()))}catch{}})})();
 </script>
 <style>.kx-skip-intro .kennix-loader,.kx-skip-intro #kennix-video-intro{display:none!important}
-/* Mobile analytics layout: give each chart the full dashboard width. */
-@media(max-width:650px){
- .analytics-grid{grid-template-columns:minmax(0,1fr)!important;width:100%;max-width:100%;gap:14px}
- .analytics-card{width:100%;min-width:0;padding:16px}
- .analytics-bars{height:210px;gap:18px;padding:10px 12px 0}
- .analytics-bar-track{height:150px;width:min(100%,58px)}
- .analytics-bar-value{font-size:12px}
- .analytics-bar-label{font-size:11px}
- .payment-chart-wrap{width:100%;min-height:200px;justify-content:center;gap:28px}
- .payment-donut{width:156px;height:156px;flex-basis:156px}
-}
-
-/* Force stacked, full-width analytics cards on phones and narrow tablets. */
+/* Keep charts and audience geography in a two-column dashboard layout on phones. */
 @media(max-width:900px){
- .analytics-grid{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important;width:100%!important;max-width:100%!important}
- .analytics-grid>.analytics-card{display:block!important;box-sizing:border-box!important;flex:0 0 auto!important;width:100%!important;max-width:100%!important;min-width:0!important}
- .analytics-bars{height:220px!important;gap:22px!important;padding:12px 16px 0!important}
- .analytics-bar-track{height:158px!important;width:min(100%,60px)!important}
- .analytics-bar-value{font-size:12px!important}
- .analytics-bar-label{font-size:11px!important}
- .payment-chart-wrap{width:100%!important;min-height:210px!important;justify-content:center!important;gap:30px!important}
- .payment-donut{width:160px!important;height:160px!important;flex-basis:160px!important}
+ .analytics-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important;width:100%!important;max-width:100%!important}
+ .analytics-grid>.analytics-card{width:100%!important;min-width:0!important}
+ .analytics-bars{height:180px!important;gap:8px!important;padding:8px 4px 0!important}
+ .analytics-bar-track{height:125px!important;width:min(100%,42px)!important}
+ .analytics-bar-value{font-size:10px!important}
+ .analytics-bar-label{font-size:9px!important}
+ .payment-chart-wrap{min-height:170px!important;gap:8px!important}
+ .payment-donut{width:112px!important;height:112px!important;flex-basis:112px!important}
+ .payment-donut:before{inset:13px!important}
+ .payment-donut-center strong{font-size:17px!important}
+ .payment-legend{min-width:0!important}
+ .geography-card{grid-column:2!important;grid-row:1/3!important}
+ .geo-list{gap:13px!important}
+ .geo-meta strong,.geo-meta span{font-size:11px!important}
+ .geo-track{height:8px!important}
 }
 </style>
 </head>
