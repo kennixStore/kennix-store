@@ -74,6 +74,10 @@ img{max-width:100%;height:100px;object-fit:cover;display:block}
 .geo-meta span{color:#022c22;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
 .geo-track{height:9px;background:#edf1ec;border-radius:20px;overflow:hidden}
 .geo-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#0b4938,#d4af37)}
+.geo-insights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.geo-insight{min-width:0;background:#f7f9f6;border:1px solid #e7ece5;border-radius:9px;padding:12px}
+.geo-insight span{display:block;color:#68766d;font-size:10px;line-height:1.4;margin-bottom:6px}
+.geo-insight strong{display:block;color:#022c22;font-size:17px;font-weight:800;overflow-wrap:anywhere}
 @media(max-width:900px){.geo-list{gap:15px}}
 
 @media(max-width:650px){.analytics-card{padding:12px}.analytics-bars{height:180px}.payment-chart-wrap{min-height:170px}.payment-donut{width:112px;height:112px;flex-basis:112px}.payment-donut:before{inset:13px}.payment-donut-center strong{font-size:17px}}
@@ -192,13 +196,18 @@ img{max-width:100%;height:100px;object-fit:cover;display:block}
  </section>
  <section class="analytics-card geography-card">
   <h3>Audience Geography</h3>
-  <p class="analytics-subtitle">Country distribution · manually set figures</p>
-  <div class="geo-list" role="img" aria-label="Audience country distribution: Nigeria 61 percent, Ghana 16 percent, India 11 percent, Chad 6 percent, and other countries 6 percent">
+  <div class="geo-list" role="img" aria-label="Audience country distribution: Nigeria 61 percent, Ghana 16 percent, India 11 percent, Chad 6 percent, and other countries 39 percent">
    <div class="geo-row"><div class="geo-meta"><strong>Nigeria</strong><span>61%</span></div><div class="geo-track"><span style="width:61%"></span></div></div>
    <div class="geo-row"><div class="geo-meta"><strong>Ghana</strong><span>16%</span></div><div class="geo-track"><span style="width:16%"></span></div></div>
    <div class="geo-row"><div class="geo-meta"><strong>India</strong><span>11%</span></div><div class="geo-track"><span style="width:11%"></span></div></div>
    <div class="geo-row"><div class="geo-meta"><strong>Chad</strong><span>6%</span></div><div class="geo-track"><span style="width:6%"></span></div></div>
-   <div class="geo-row"><div class="geo-meta"><strong>Other countries</strong><span>6%</span></div><div class="geo-track"><span style="width:6%"></span></div></div>
+   <div class="geo-row"><div class="geo-meta"><strong>Other countries</strong><span>39%</span></div><div class="geo-track"><span style="width:39%"></span></div></div>
+  </div>
+  <div class="geo-insights" aria-label="Audience geography insights">
+   <div class="geo-insight"><span>Top country</span><strong>Nigeria</strong></div>
+   <div class="geo-insight"><span>Leading share</span><strong>61%</strong></div>
+   <div class="geo-insight"><span>Other countries</span><strong>39%</strong></div>
+   <div class="geo-insight"><span>Countries represented</span><strong>18</strong></div>
   </div>
  </section>
 </div>
