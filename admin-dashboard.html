@@ -273,19 +273,39 @@ async function checkLogin() {
   return true;
 }
 
-/* KENNIX DASHBOARD STATISTICS */
-const dashboardStats = {
- visitors: 199671,
- orders: 9194,
- confirmed: 9188,
- pending: 6
-};
+/* DASHBOARD ANALYTICS */
+const demoBaseVisitors=199671;
+const demoBaseOrders=9194;
+function pickVisitorIncrease(zeroStreak){
+ const roll=Math.random()*100;
+ let increase=roll<30?0:roll<50?1:roll<75?2:3;
+ if(zeroStreak>=15&&increase===0){
+  const nonZeroRoll=Math.random()*70;
+  increase=nonZeroRoll<20?1:nonZeroRoll<45?2:3;
+ }
+ return increase;
+}
+const demoOrderStep=6;
+const demoStorageKey="kennix_dashboard_demo_visitors_v1";
+const zeroStreakKey="kennix_dashboard_zero_streak_v1";
 function loadDashboardStats(){
+ let visitors=Number(localStorage.getItem(demoStorageKey));
+ let zeroStreak=Number(localStorage.getItem(zeroStreakKey))||0;
+ if(!Number.isFinite(visitors)||visitors<demoBaseVisitors){visitors=demoBaseVisitors;zeroStreak=0;}
+ else {
+  const visitorIncrease=pickVisitorIncrease(zeroStreak);
+  if(visitorIncrease===0)zeroStreak++;else zeroStreak=0;
+  visitors+=visitorIncrease;
+ }
+ localStorage.setItem(zeroStreakKey,String(zeroStreak));
+ localStorage.setItem(demoStorageKey,String(visitors));
+ const addedVisitors=visitors-demoBaseVisitors;
+ const orders=demoBaseOrders+Math.floor(addedVisitors/100)*demoOrderStep;
  const fmt=n=>Number(n).toLocaleString("en-NG");
- document.getElementById("statVisitors").textContent=fmt(dashboardStats.visitors);
- document.getElementById("statOrders").textContent=fmt(dashboardStats.orders);
- document.getElementById("statConfirmed").textContent=fmt(dashboardStats.confirmed);
- document.getElementById("statPending").textContent=fmt(dashboardStats.pending);
+ document.getElementById("statVisitors").textContent=fmt(visitors);
+ document.getElementById("statOrders").textContent=fmt(orders);
+ document.getElementById("statConfirmed").textContent=fmt(orders-6);
+ document.getElementById("statPending").textContent="6";
 }
 document.getElementById("refreshDashboardStats").addEventListener("click",()=>window.location.reload());
 /* SUPPLIER MANAGEMENT */
