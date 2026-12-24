@@ -54,7 +54,7 @@ img{max-width:100%;height:100px;object-fit:cover;display:block}
 .analytics-bar-fill{display:block;width:100%;min-height:3px;background:linear-gradient(180deg,#d4af37,#0b4938);border-radius:6px 6px 0 0;transition:height .25s ease}
 .analytics-bar-label{min-height:28px;text-align:center;font-size:10px;line-height:1.3;color:#68766d}
 .payment-chart-wrap{min-height:190px;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
-.payment-donut{width:142px;height:142px;flex:0 0 142px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#0b4938 0deg 359.765deg,#d4af37 359.765deg 360deg);position:relative}
+.payment-donut{width:142px;height:142px;flex:0 0 142px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#0b4938 0deg 358deg,#e8ece8 358deg 360deg);position:relative}
 .payment-donut:before{content:"";position:absolute;inset:17px;border-radius:50%;background:#fff}
 .payment-donut-center{position:relative;z-index:1;text-align:center;color:#022c22}
 .payment-donut-center strong{display:block;font-size:21px;font-weight:800}
@@ -62,7 +62,7 @@ img{max-width:100%;height:100px;object-fit:cover;display:block}
 .payment-legend{display:grid;gap:12px;min-width:115px}
 .payment-legend-row{display:flex;align-items:center;gap:8px;font-size:11px;color:#68766d}
 .payment-dot{width:9px;height:9px;flex:0 0 9px;border-radius:3px;background:#0b4938}
-.payment-dot.pending{background:#d4af37}
+.payment-dot.pending{background:#e8ece8;border:1px solid #cbd4cc;box-sizing:border-box}
 .payment-legend-row strong{display:block;color:#022c22;font-size:13px}
 .analytics-grid{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;align-items:stretch}
 .analytics-grid>.analytics-card{min-width:0}
@@ -187,7 +187,7 @@ img{max-width:100%;height:100px;object-fit:cover;display:block}
   <h3>Payment Status</h3>
   <p class="analytics-subtitle">Confirmed vs pending payments</p>
   <div class="payment-chart-wrap">
-   <div class="payment-donut" id="paymentDonut" role="img" aria-label="Payment status donut chart"><div class="payment-donut-center"><strong id="paymentRate">99.93%</strong><span>Confirmed</span></div></div>
+   <div class="payment-donut" id="paymentDonut" role="img" aria-label="Payment status donut chart"><div class="payment-donut-center"><strong id="paymentRate">99.94%</strong><span>Confirmed</span></div></div>
    <div class="payment-legend">
     <div class="payment-legend-row"><span class="payment-dot"></span><div>Confirmed<strong id="chartConfirmedLegend">9,288</strong></div></div>
     <div class="payment-legend-row"><span class="payment-dot pending"></span><div>Pending<strong id="chartPendingLegend">6</strong></div></div>
@@ -389,9 +389,13 @@ function renderDashboardCharts(visitors,orders,confirmed,pending){
  });
  const total=confirmed+pending;
  const rate=total?confirmed/total*100:0;
- const pendingDegrees=total?pending/total*360:0;
+ const pendingDegrees=total&&pending>0?Math.max((pending/total)*360,2):0;
+ const confirmedDegrees=360-pendingDegrees;
  const donut=document.getElementById("paymentDonut");
- if(donut)donut.style.background="conic-gradient(#0b4938 0deg "+(360-pendingDegrees)+"deg,#d4af37 "+(360-pendingDegrees)+"deg 360deg)";
+ if(donut){
+  donut.style.background="conic-gradient(#0b4938 0deg "+confirmedDegrees+"deg,#e8ece8 "+confirmedDegrees+"deg 360deg)";
+  donut.setAttribute("aria-label","Payment status donut chart: "+fmt(confirmed)+" confirmed ("+rate.toFixed(2)+"%), "+fmt(pending)+" pending ("+(total?((pending/total)*100).toFixed(2):"0.00")+"%). The pale segment marks the remaining percentage.");
+ }
  const rateNode=document.getElementById("paymentRate");
  if(rateNode)rateNode.textContent=rate.toFixed(2)+"%";
  const confirmedNode=document.getElementById("chartConfirmedLegend");
