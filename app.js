@@ -357,14 +357,14 @@ function startKennixLoader(onComplete){
   let value=0;const startedAt=Date.now();
   const tick=setInterval(()=>{
    const elapsed=Date.now()-startedAt;
-   value=elapsed<3000?Math.min(99,Math.round(elapsed/3000*99)):100;
+   value=elapsed<6500?Math.min(99,Math.round(elapsed/6500*99)):100;
    if(fill)fill.style.width=value+"%";if(number)number.textContent=value+"%";
    if(value===100){
     clearInterval(tick);
     setTimeout(()=>{
      root.classList.add("is-hidden");
      setTimeout(()=>{root.remove();onComplete?.()},1450);
-    },350);
+    },500);
    }
   },45);
  };
