@@ -74,7 +74,10 @@ html,body{min-height:100%;background:#031b13}
 @media(prefers-reduced-motion:reduce){.kennix-christmas-art-loader,.kennix-video-intro{transition-duration:.01ms!important}}
 
 /* KENNIX Christmas Day refinements — seasonal through 2 January 2027 */
-.kennix-christmas-art-loader .kennix-loader-greeting{position:absolute;left:14%;top:54.2%;width:72%;height:4.3%;z-index:4;display:grid;place-items:center;box-sizing:border-box;background:radial-gradient(ellipse at center,#062b19 0%,#052719 68%,rgba(5,39,25,.96) 100%);color:#f0d58a;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(17px,4.2vw,27px);letter-spacing:.015em;text-shadow:0 2px 12px #0008;white-space:nowrap}
+.kennix-christmas-art-loader .kennix-progress-mask{left:7%!important;top:47.8%!important;width:86%!important;height:6.4%!important;background:radial-gradient(ellipse at center,#032b1b 0%,#032b1b 67%,rgba(3,43,27,.96) 82%,rgba(3,43,27,0) 100%)!important;z-index:2!important}
+.kennix-christmas-art-loader .kennix-loader-greeting{position:absolute;left:10%;top:48.5%;width:80%;height:5.1%;z-index:4;display:grid;place-items:center;box-sizing:border-box;background:radial-gradient(ellipse at center,#032b1b 0%,#032b1b 70%,rgba(3,43,27,.96) 84%,rgba(3,43,27,0) 100%);color:#f0d58a;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(19px,4.4vw,29px);letter-spacing:.015em;text-shadow:0 2px 12px #0008;white-space:nowrap}
+.kennix-christmas-art-loader .kennix-live-progress{left:22%!important;top:57.4%!important;width:56%!important;height:7px!important;z-index:5!important;opacity:1!important;display:block!important}
+.kennix-christmas-art-loader .kennix-live-progress span{min-width:0;display:block!important;}
 .announcement-item.christmas-note{color:#e8cc7c;font-weight:800}
 .kx-christmas-shopping-banner{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:24px;margin:clamp(24px,4vw,46px) auto;padding:clamp(22px,4vw,38px) clamp(22px,5vw,54px);width:min(92%,1240px);box-sizing:border-box;overflow:hidden;border:1px solid rgba(212,175,55,.55);border-radius:12px;background:radial-gradient(ellipse at 85% 15%,rgba(38,105,75,.58),transparent 45%),linear-gradient(112deg,#032b20 0%,#064331 55%,#03291e 100%);box-shadow:0 14px 35px rgba(0,25,17,.12);color:#f7f0dc}
 .kx-christmas-shopping-banner:before,.kx-christmas-shopping-banner:after{content:"✧";position:absolute;z-index:-1;color:rgba(224,192,112,.22);font-family:Georgia,serif;pointer-events:none}
@@ -96,6 +99,34 @@ html,body{min-height:100%;background:#031b13}
 @media(max-width:620px){.kx-christmas-shopping-banner{align-items:flex-start;flex-direction:column;gap:18px;margin:22px auto;padding:23px 20px}.kx-christmas-shopping-banner>a{width:100%;justify-content:space-between;box-sizing:border-box}.kx-christmas-decor:before{right:7%;top:18px;font-size:14px}.kx-christmas-decor:after{right:12%;top:46px;font-size:18px}}
 @media(prefers-reduced-motion:reduce){.kx-christmas-shopping-banner>a{transition:none}}
 
+
+/* Christmas Day finishing pass: readable ticker, balanced mobile banner and visible festive details */
+.announcement-track{animation-duration:34s!important;will-change:transform}
+.announcement-item.christmas-note{background:linear-gradient(90deg,#073d2b,#0b5138)!important;color:#f3d98c!important}
+.kx-christmas-shopping-banner{min-height:0}
+.kx-christmas-shopping-banner>a{gap:0}
+.kx-christmas-shopping-banner>a:after{content:none!important;display:none!important}
+.kx-christmas-decor{overflow:visible}
+.kx-christmas-decor:before{z-index:3!important;top:22px!important;right:5.5%!important;font-size:23px!important;color:rgba(183,143,48,.72)!important;text-shadow:0 1px 8px rgba(183,143,48,.2);animation:kxGoldTwinkle 4.5s ease-in-out infinite}
+.kx-christmas-decor:after{z-index:3!important;top:61px!important;right:9%!important;font-size:26px!important;color:rgba(183,143,48,.52)!important;animation:kxGoldTwinkle 5.5s ease-in-out infinite reverse}
+.christmas-hero:after{content:"✧";position:absolute;z-index:2;right:3.5%;top:12%;font-family:Georgia,serif;font-size:27px;color:rgba(225,193,111,.7);pointer-events:none;text-shadow:0 0 12px rgba(225,193,111,.25);animation:kxGoldTwinkle 4.8s ease-in-out infinite}
+#collections .category-strip a{position:relative}
+#collections .category-strip a:nth-child(3n):after{content:"✧";position:absolute;right:12px;top:9px;z-index:3;color:#e7ce8b;font-size:18px;line-height:1;pointer-events:none;text-shadow:0 1px 6px #071f16}
+@keyframes kxGoldTwinkle{0%,100%{opacity:.38;transform:translateY(0) scale(.9)}50%{opacity:.95;transform:translateY(-3px) scale(1.08)}}
+@media(max-width:620px){
+ .kx-christmas-shopping-banner{width:92%;margin:20px auto 24px;padding:20px 18px;gap:13px;align-items:flex-start;flex-direction:column;border-radius:10px}
+ .kx-christmas-banner-copy{width:100%;max-width:none}
+ .kx-christmas-banner-copy>p{font-size:8px;letter-spacing:.15em;margin-bottom:7px}
+ .kx-christmas-banner-copy h2{font-size:clamp(24px,7vw,29px);line-height:1.08;margin:0 0 8px;max-width:100%}
+ .kx-christmas-banner-copy>span{font-size:12px;line-height:1.5;max-width:38ch}
+ .kx-christmas-shopping-banner>a{width:auto!important;min-height:42px;padding:12px 15px;font-size:9px;justify-content:center;white-space:nowrap}
+ .kx-christmas-decor:before{right:6%!important;top:17px!important;font-size:19px!important}
+ .kx-christmas-decor:after{right:11%!important;top:48px!important;font-size:21px!important}
+ .christmas-hero:after{right:5%;top:7%;font-size:21px}
+ #collections .category-strip a:nth-child(3n):after{font-size:15px;right:9px;top:8px}
+}
+@media(prefers-reduced-motion:reduce){.kx-christmas-decor:before,.kx-christmas-decor:after,.christmas-hero:after{animation:none!important}}
+
 </style>
 <script>(()=>{const now=new Date();if(now>=new Date(2027,0,3))document.documentElement.classList.add('kx-after-christmas')})();</script>
 </head><body>
@@ -107,11 +138,11 @@ html,body{min-height:100%;background:#031b13}
 </div>
 <div id="kennix-page-loader" class="kennix-loader kennix-christmas-art-loader" role="status" aria-live="polite" aria-label="KENNIX Christmas loading screen"><div class="kennix-loader-greeting" aria-hidden="true">Merry Christmas.</div><div class="kennix-progress-mask" aria-hidden="true"></div><div class="kennix-live-progress" aria-hidden="true"><span id="kennix-progress-fill"></span></div></div>
 
-<div class="announcement" aria-label="KENNIX store updates"><div class="announcement-track"><span class="announcement-item brand-note">WELCOME TO KENNIX · YOUR WORLD. YOUR STYLE. YOUR CHOICE.</span><span class="announcement-item discover">EXPLORE FASHION, TECHNOLOGY &amp; EVERYDAY ESSENTIALS</span><span class="announcement-item delivery">DELIVERY IN 7–18 DAYS AFTER PAYMENT CONFIRMATION</span><span class="announcement-item referral">INVITE 5 FRIENDS TO SHOP · EARN ₦1,500</span><span class="announcement-item discover">DISCOVER MORE WITH KENNIX · EXPLORE, COMPARE &amp; FIND YOUR NEXT FAVOURITE</span><span class="announcement-item brand-note">KENNIX — YOUR WORLD. YOUR STYLE. YOUR CHOICE.</span><span class="announcement-item christmas-note">MERRY CHRISTMAS FROM THE MANAGEMENT OF KENNIX · THANK YOU FOR YOUR TRUST, LOVE AND CONTINUED SUPPORT. WE WISH YOU A JOYFUL CHRISTMAS!</span></div></div>
+<div class="announcement" aria-label="KENNIX store updates"><div class="announcement-track"><span class="announcement-item brand-note">WELCOME TO KENNIX · YOUR WORLD. YOUR STYLE. YOUR CHOICE.</span><span class="announcement-item discover">EXPLORE FASHION, TECHNOLOGY &amp; EVERYDAY ESSENTIALS</span><span class="announcement-item delivery">DELIVERY IN 7–18 DAYS AFTER PAYMENT CONFIRMATION</span><span class="announcement-item referral">INVITE 5 FRIENDS TO SHOP · EARN ₦1,500</span><span class="announcement-item discover">DISCOVER MORE WITH KENNIX · EXPLORE, COMPARE &amp; FIND YOUR NEXT FAVOURITE</span><span class="announcement-item brand-note">KENNIX — YOUR WORLD. YOUR STYLE. YOUR CHOICE.</span><span class="announcement-item christmas-note">MERRY CHRISTMAS FROM THE MANAGEMENT OF KENNIX · THANK YOU FOR YOUR TRUST, LOVE AND CONTINUED SUPPORT. WE WISH YOU A JOYFUL CHRISTMAS!</span><span aria-hidden="true" class="announcement-item brand-note">WELCOME TO KENNIX · YOUR WORLD. YOUR STYLE. YOUR CHOICE.</span><span aria-hidden="true" class="announcement-item discover">EXPLORE FASHION, TECHNOLOGY &amp; EVERYDAY ESSENTIALS</span><span aria-hidden="true" class="announcement-item delivery">DELIVERY IN 7–18 DAYS AFTER PAYMENT CONFIRMATION</span><span aria-hidden="true" class="announcement-item referral">INVITE 5 FRIENDS TO SHOP · EARN ₦1,500</span><span aria-hidden="true" class="announcement-item discover">DISCOVER MORE WITH KENNIX · EXPLORE, COMPARE &amp; FIND YOUR NEXT FAVOURITE</span><span aria-hidden="true" class="announcement-item brand-note">KENNIX — YOUR WORLD. YOUR STYLE. YOUR CHOICE.</span><span aria-hidden="true" class="announcement-item christmas-note">MERRY CHRISTMAS FROM THE MANAGEMENT OF KENNIX · THANK YOU FOR YOUR TRUST, LOVE AND CONTINUED SUPPORT. WE WISH YOU A JOYFUL CHRISTMAS!</span></div></div>
 <div class="coupon-ribbon" aria-label="KENNIX coupon promotion"><div class="coupon-ribbon-track"><span>GET UP TO 10% OFF WITH AN ACTIVE KENNIX COUPON · TERMS APPLY</span><span>SHOP MORE, SAVE MORE · ENTER YOUR COUPON AT CHECKOUT</span><span>GET UP TO 10% OFF WITH AN ACTIVE KENNIX COUPON · TERMS APPLY</span><span>SHOP MORE, SAVE MORE · ENTER YOUR COUPON AT CHECKOUT</span></div></div>
 <header class="site-header"><a class="brand" href="#">KENNIX<sup>®</sup></a><nav id="main-nav"><a href="#shop">Shop</a><a href="#collections">Categories</a><a href="#story">Our story</a><a href="about.html">About KENNIX</a><a href="founder.html">Founder</a><a href="#customer-service">Customer service</a><a class="track-nav-link" href="track-order.html">TRACK ORDER</a></nav><div class="header-actions"><button class="search-toggle" aria-label="Search">⌕</button><button class="cart-button" id="open-cart">Bag <span id="cart-count">0</span></button><button id="menu-toggle" class="menu-toggle" aria-label="Menu">☰</button></div></header>
 <main>
-<section class="hero christmas-hero" id="story">
+<section class="hero christmas-hero kx-christmas-decor" id="story">
  <div class="hero-copy christmas-hero-copy">
   <p class="eyebrow">FASHION · TECHNOLOGY · LIFESTYLE</p>
   <h1>Discover more<br><em>with KENNIX.</em></h1>
@@ -132,7 +163,7 @@ html,body{min-height:100%;background:#031b13}
 <article class="promo-slide"><div><small>THE KENNIX COLLECTION</small><h2>Good style.<br><em>Great finds.</em></h2><p>Explore pieces made to stand out.</p><a href="#shop">DISCOVER MORE ↗</a></div><strong class="promo-art">LOOK</strong></article>
 <article class="promo-slide"><div><small>FASHION · TECHNOLOGY · LIFESTYLE</small><h2>More choice.<br><em>One destination.</em></h2><p>Explore style, gadgets and everyday essentials.</p><a href="#collections">EXPLORE CATEGORIES ↗</a></div><strong class="promo-art">03</strong></article>
 </div><div class="slider-controls"><button id="promo-prev" aria-label="Previous">←</button><div id="promo-dots"><button class="active" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div><button id="promo-next" aria-label="Next">→</button></div></section>
-<section class="kx-christmas-shopping-banner" aria-label="KENNIX Christmas collection"><div class="kx-christmas-banner-copy"><p>THE KENNIX CHRISTMAS COLLECTION</p><h2>Celebrate Christmas <em>in style.</em></h2><span>Discover fashion, technology and everyday essentials for the festive season.</span></div><a href="#shop">EXPLORE COLLECTION <span aria-hidden="true">↗</span></a></section>
+<section class="kx-christmas-shopping-banner" aria-label="KENNIX Christmas collection"><div class="kx-christmas-banner-copy"><p>THE KENNIX CHRISTMAS COLLECTION</p><h2>Celebrate Christmas <em>in style.</em></h2><span>Discover fashion, technology and everyday essentials for the festive season.</span></div><a href="#shop">EXPLORE COLLECTION</a></section>
 <section class="category-section kx-christmas-decor" id="collections"><div class="section-top"><div><p class="eyebrow">BROWSE THE STORE</p><h2>Shop by <em>category</em></h2></div><a href="#shop">VIEW ALL ↗</a></div><div class="category-strip">
 <a href="#shop" data-filter="Clothes"><b>01</b><span><strong>CLOTHING</strong><small>Find your fit</small></span>↗</a>
 <a href="#shop" data-filter="Shoes"><b>02</b><span><strong>SHOES</strong><small>Step up your game</small></span>↗</a><a href="#shop" data-filter="Bags"><b>03</b><span><strong>BAGS</strong><small>Carry your style</small></span>↗</a><a href="#shop" data-filter="Accessories"><b>04</b><span><strong>ACCESSORIES</strong><small>Complete the look</small></span>↗</a><a href="#shop" data-filter="Phones"><b>05</b><span><strong>PHONES</strong><small>Smartphones and more</small></span>↗</a><a href="#shop" data-filter="Phone Accessories"><b>06</b><span><strong>PHONE ACCESSORIES</strong><small>Cases, chargers and audio</small></span>↗</a><a href="#shop" data-filter="Networking & Internet"><b>07</b><span><strong>NETWORKING & INTERNET</strong><small>Wi-Fi, MiFi and Starlink</small></span>↗</a><a href="#shop" data-filter="Power & Energy"><b>08</b><span><strong>POWER & ENERGY</strong><small>Power banks and backup power</small></span>↗</a><a href="#shop" data-filter="Home Appliances"><b>09</b><span><strong>HOME APPLIANCES</strong><small>Useful home essentials</small></span>↗</a></div></section>
