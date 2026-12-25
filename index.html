@@ -71,6 +71,11 @@ html,body{min-height:100%;background:#031b13}
 @media(prefers-reduced-motion:reduce){.kennix-christmas-art-loader,.kennix-video-intro{transition-duration:.01ms!important}}
 
 /* Real polished gold bell: actual rendered bell artwork with silent, weighted swing. */
+.kx-skip-intro .kennix-loader,.kx-skip-intro #kennix-video-intro{display:none!important}
+html,body{min-height:100%;background:#031b13}
+#kennix-video-intro{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;z-index:20001!important;display:grid;place-items:center;overflow:hidden!important;background:#031b13!important;opacity:1;visibility:visible}
+#kennix-video-intro video{display:block;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;background:#031b13}
+#kennix-video-intro .kennix-video-sound{position:absolute;z-index:2;right:18px;bottom:18px}
 .kennix-bell-wrap{position:absolute;left:50%;top:55.4%;width:clamp(52px,13vw,76px);height:clamp(52px,13vw,76px);z-index:4;transform:translateX(-50%);transform-origin:50% 0;animation:kennixRealBellSwing 2.8s ease-in-out infinite}
 .kennix-bell-wrap:before{content:"";position:absolute;inset:0;background-image:url("https://raw.githubusercontent.com/KennixStore/kennix-store/main/kennix-christmas-loader-final.webp");background-repeat:no-repeat;background-size:960px 1440px;background-position:-442px -866px;filter:drop-shadow(0 5px 7px rgba(0,0,0,.38))}
 @keyframes kennixRealBellSwing{0%,100%{rotate:-9deg}50%{rotate:9deg}}
@@ -131,6 +136,12 @@ html,body{min-height:100%;background:#031b13}
 </style>
 <script>(()=>{const now=new Date();if(now>=new Date(2027,0,3))document.documentElement.classList.add('kx-after-christmas')})();</script>
 </head><body>
+<div id="kennix-video-intro" class="kennix-video-intro" aria-label="KENNIX Christmas video intro">
+ <video id="kennix-christmas-video" autoplay muted playsinline preload="auto">
+  <source src="snaptik_7443124734935698711_v3.mp4" type="video/mp4">
+ </video>
+ <button type="button" id="kennix-video-sound" class="kennix-video-sound" aria-label="Turn sound on">♫ SOUND OFF</button>
+</div>
 <div id="kennix-page-loader" class="kennix-loader kennix-christmas-art-loader" role="status" aria-live="polite" aria-label="KENNIX Christmas loading screen">
  <div class="kennix-bell-wrap" aria-hidden="true"></div>
  <div class="kennix-live-progress" aria-hidden="true"><span id="kennix-progress-fill"></span></div>
