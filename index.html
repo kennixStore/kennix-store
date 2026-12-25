@@ -72,7 +72,7 @@ html,body{min-height:100%;background:#031b13}
 
 /* Real polished gold bell: actual rendered bell artwork with silent, weighted swing. */
 .kennix-bell-wrap{position:absolute;left:50%;top:55.4%;width:clamp(52px,13vw,76px);height:clamp(52px,13vw,76px);z-index:4;transform:translateX(-50%);transform-origin:50% 0;animation:kennixRealBellSwing 2.8s ease-in-out infinite}
-.kennix-bell-wrap img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 7px rgba(0,0,0,.38))}
+.kennix-bell-wrap:before{content:"";position:absolute;inset:0;background-image:url("https://raw.githubusercontent.com/KennixStore/kennix-store/main/kennix-christmas-loader-final.webp");background-repeat:no-repeat;background-size:960px 1440px;background-position:-442px -866px;filter:drop-shadow(0 5px 7px rgba(0,0,0,.38))}
 @keyframes kennixRealBellSwing{0%,100%{rotate:-9deg}50%{rotate:9deg}}
 @media(prefers-reduced-motion:reduce){.kennix-bell-wrap{animation:none}}
 /* KENNIX Christmas Day refinements — seasonal through 2 January 2027 */
@@ -132,7 +132,7 @@ html,body{min-height:100%;background:#031b13}
 <script>(()=>{const now=new Date();if(now>=new Date(2027,0,3))document.documentElement.classList.add('kx-after-christmas')})();</script>
 </head><body>
 <div id="kennix-page-loader" class="kennix-loader kennix-christmas-art-loader" role="status" aria-live="polite" aria-label="KENNIX Christmas loading screen">
- <div class="kennix-bell-wrap" aria-hidden="true"><img src="https://balenpm.com/assets/chunab_chinha_ghanti.png" alt="" /></div>
+ <div class="kennix-bell-wrap" aria-hidden="true"></div>
  <div class="kennix-live-progress" aria-hidden="true"><span id="kennix-progress-fill"></span></div>
 </div>
 
